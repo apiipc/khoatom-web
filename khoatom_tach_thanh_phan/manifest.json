@@ -1,0 +1,787 @@
+[
+  {
+    "file": "00_full_pages/00_trang_chu_full.png",
+    "type": "full_page"
+  },
+  {
+    "file": "00_full_pages/01_bao_gia_full.png",
+    "type": "full_page"
+  },
+  {
+    "file": "00_full_pages/02_thong_so_lap_dat_full.png",
+    "type": "full_page"
+  },
+  {
+    "file": "00_full_pages/03_quan_tri_dashboard_full.png",
+    "type": "full_page"
+  },
+  {
+    "file": "00_full_pages/04_chinh_sua_noi_dung_full.png",
+    "type": "full_page"
+  },
+  {
+    "file": "01_homepage/01_header_logo_nav.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      0,
+      0,
+      1672,
+      78
+    ],
+    "size": [
+      1672,
+      78
+    ]
+  },
+  {
+    "file": "01_homepage/02_hero_banner.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      0,
+      76,
+      1672,
+      382
+    ],
+    "size": [
+      1672,
+      306
+    ]
+  },
+  {
+    "file": "01_homepage/03_hero_headline_cta.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      70,
+      120,
+      620,
+      370
+    ],
+    "size": [
+      550,
+      250
+    ]
+  },
+  {
+    "file": "01_homepage/04_hero_feature_overlay.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      955,
+      300,
+      1575,
+      370
+    ],
+    "size": [
+      620,
+      70
+    ]
+  },
+  {
+    "file": "01_homepage/05_services_section.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      45,
+      385,
+      1618,
+      555
+    ],
+    "size": [
+      1573,
+      170
+    ]
+  },
+  {
+    "file": "01_homepage/06_benefits_stats_strip.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      20,
+      560,
+      1652,
+      650
+    ],
+    "size": [
+      1632,
+      90
+    ]
+  },
+  {
+    "file": "01_homepage/07_projects_section.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      45,
+      650,
+      725,
+      825
+    ],
+    "size": [
+      680,
+      175
+    ]
+  },
+  {
+    "file": "01_homepage/08_maintenance_process.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      735,
+      645,
+      1280,
+      825
+    ],
+    "size": [
+      545,
+      180
+    ]
+  },
+  {
+    "file": "01_homepage/09_contact_consultation_box.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      1270,
+      645,
+      1645,
+      825
+    ],
+    "size": [
+      375,
+      180
+    ]
+  },
+  {
+    "file": "01_homepage/10_footer.png",
+    "type": "crop",
+    "source": "homepage",
+    "box": [
+      0,
+      825,
+      1672,
+      941
+    ],
+    "size": [
+      1672,
+      116
+    ]
+  },
+  {
+    "file": "02_bao_gia/01_header_nav.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      0,
+      0,
+      1672,
+      78
+    ],
+    "size": [
+      1672,
+      78
+    ]
+  },
+  {
+    "file": "02_bao_gia/02_hero_pricing_banner.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      0,
+      75,
+      1672,
+      250
+    ],
+    "size": [
+      1672,
+      175
+    ]
+  },
+  {
+    "file": "02_bao_gia/03_filter_tabs.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      104,
+      235,
+      800,
+      286
+    ],
+    "size": [
+      696,
+      51
+    ]
+  },
+  {
+    "file": "02_bao_gia/04_all_pricing_cards.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      100,
+      292,
+      1220,
+      545
+    ],
+    "size": [
+      1120,
+      253
+    ]
+  },
+  {
+    "file": "02_bao_gia/05_package_basic_card.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      105,
+      294,
+      460,
+      542
+    ],
+    "size": [
+      355,
+      248
+    ]
+  },
+  {
+    "file": "02_bao_gia/06_package_standard_card.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      475,
+      294,
+      824,
+      542
+    ],
+    "size": [
+      349,
+      248
+    ]
+  },
+  {
+    "file": "02_bao_gia/07_package_premium_card.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      840,
+      294,
+      1220,
+      542
+    ],
+    "size": [
+      380,
+      248
+    ]
+  },
+  {
+    "file": "02_bao_gia/08_quick_estimator_panel.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      1235,
+      250,
+      1568,
+      650
+    ],
+    "size": [
+      333,
+      400
+    ]
+  },
+  {
+    "file": "02_bao_gia/09_contact_quote_panel.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      1235,
+      660,
+      1568,
+      845
+    ],
+    "size": [
+      333,
+      185
+    ]
+  },
+  {
+    "file": "02_bao_gia/10_package_comparison_table.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      104,
+      550,
+      1215,
+      825
+    ],
+    "size": [
+      1111,
+      275
+    ]
+  },
+  {
+    "file": "02_bao_gia/11_bottom_trust_badges.png",
+    "type": "crop",
+    "source": "pricing",
+    "box": [
+      105,
+      842,
+      1215,
+      920
+    ],
+    "size": [
+      1110,
+      78
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/01_header_nav.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      0,
+      0,
+      1672,
+      78
+    ],
+    "size": [
+      1672,
+      78
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/02_hero_technical_banner.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      0,
+      75,
+      1672,
+      300
+    ],
+    "size": [
+      1672,
+      225
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/03_survey_process_card.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      52,
+      308,
+      432,
+      468
+    ],
+    "size": [
+      380,
+      160
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/04_system_configuration_card.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      438,
+      308,
+      706,
+      468
+    ],
+    "size": [
+      268,
+      160
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/05_main_equipment_card.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      716,
+      308,
+      1024,
+      468
+    ],
+    "size": [
+      308,
+      160
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/06_roof_area_requirement_card.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      1031,
+      308,
+      1322,
+      468
+    ],
+    "size": [
+      291,
+      160
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/07_optimal_orientation_card.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      52,
+      484,
+      426,
+      732
+    ],
+    "size": [
+      374,
+      248
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/08_wiring_diagram_card.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      438,
+      484,
+      1025,
+      732
+    ],
+    "size": [
+      587,
+      248
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/09_safety_standards_card.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      1031,
+      484,
+      1322,
+      732
+    ],
+    "size": [
+      291,
+      248
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/10_consultation_form_sidebar.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      1335,
+      308,
+      1605,
+      715
+    ],
+    "size": [
+      270,
+      407
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/11_hotline_sidebar.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      1335,
+      725,
+      1605,
+      850
+    ],
+    "size": [
+      270,
+      125
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/12_technical_spec_table.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      52,
+      735,
+      1322,
+      855
+    ],
+    "size": [
+      1270,
+      120
+    ]
+  },
+  {
+    "file": "03_thong_so_lap_dat/13_bottom_commitment_strip.png",
+    "type": "crop",
+    "source": "technical",
+    "box": [
+      52,
+      860,
+      1605,
+      935
+    ],
+    "size": [
+      1553,
+      75
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/01_left_sidebar.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      0,
+      0,
+      255,
+      941
+    ],
+    "size": [
+      255,
+      941
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/02_topbar.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      255,
+      0,
+      1672,
+      85
+    ],
+    "size": [
+      1417,
+      85
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/03_summary_metric_cards.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      274,
+      112,
+      1580,
+      246
+    ],
+    "size": [
+      1306,
+      134
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/04_quick_edit_shortcuts.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      274,
+      260,
+      1635,
+      388
+    ],
+    "size": [
+      1361,
+      128
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/05_recent_activity_card.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      274,
+      400,
+      685,
+      745
+    ],
+    "size": [
+      411,
+      345
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/06_traffic_lead_chart.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      695,
+      400,
+      1110,
+      745
+    ],
+    "size": [
+      415,
+      345
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/07_latest_quote_requests_table.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      1120,
+      400,
+      1635,
+      745
+    ],
+    "size": [
+      515,
+      345
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/08_manage_update_features_strip.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      274,
+      755,
+      1305,
+      895
+    ],
+    "size": [
+      1031,
+      140
+    ]
+  },
+  {
+    "file": "04_admin_dashboard/09_website_status_card.png",
+    "type": "crop",
+    "source": "admin_dashboard",
+    "box": [
+      1320,
+      755,
+      1635,
+      895
+    ],
+    "size": [
+      315,
+      140
+    ]
+  },
+  {
+    "file": "05_admin_edit_content/01_left_sidebar.png",
+    "type": "crop",
+    "source": "admin_edit_content",
+    "box": [
+      0,
+      0,
+      205,
+      941
+    ],
+    "size": [
+      205,
+      941
+    ]
+  },
+  {
+    "file": "05_admin_edit_content/02_topbar_actions.png",
+    "type": "crop",
+    "source": "admin_edit_content",
+    "box": [
+      205,
+      0,
+      1672,
+      160
+    ],
+    "size": [
+      1467,
+      160
+    ]
+  },
+  {
+    "file": "05_admin_edit_content/03_content_tabs.png",
+    "type": "crop",
+    "source": "admin_edit_content",
+    "box": [
+      220,
+      160,
+      920,
+      195
+    ],
+    "size": [
+      700,
+      35
+    ]
+  },
+  {
+    "file": "05_admin_edit_content/04_banner_editor_form.png",
+    "type": "crop",
+    "source": "admin_edit_content",
+    "box": [
+      220,
+      195,
+      940,
+      570
+    ],
+    "size": [
+      720,
+      375
+    ]
+  },
+  {
+    "file": "05_admin_edit_content/05_pricing_package_editor.png",
+    "type": "crop",
+    "source": "admin_edit_content",
+    "box": [
+      220,
+      580,
+      940,
+      890
+    ],
+    "size": [
+      720,
+      310
+    ]
+  },
+  {
+    "file": "05_admin_edit_content/06_contact_address_image_editor.png",
+    "type": "crop",
+    "source": "admin_edit_content",
+    "box": [
+      950,
+      195,
+      1210,
+      890
+    ],
+    "size": [
+      260,
+      695
+    ]
+  },
+  {
+    "file": "05_admin_edit_content/07_live_preview_panel.png",
+    "type": "crop",
+    "source": "admin_edit_content",
+    "box": [
+      1220,
+      165,
+      1648,
+      760
+    ],
+    "size": [
+      428,
+      595
+    ]
+  },
+  {
+    "file": "05_admin_edit_content/08_note_panel.png",
+    "type": "crop",
+    "source": "admin_edit_content",
+    "box": [
+      1220,
+      770,
+      1648,
+      900
+    ],
+    "size": [
+      428,
+      130
+    ]
+  }
+]

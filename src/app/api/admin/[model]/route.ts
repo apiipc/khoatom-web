@@ -1,0 +1,49 @@
+import { NextResponse } from "next/server";
+import { requireAdminApi } from "@/lib/admin-api";
+import { prisma } from "@/lib/prisma";
+
+const MODEL_MAP: Record<string, keyof typeof prisma> = {
+  services: "service",
+  projects: "project",
+  steps: "processStep",
+  nav: "navItem",
+  pricing: "pricingPackage",
+  comparison: "comparisonRow",
+  benefits: "benefit",
+  specs: "specSection",
+  "spec-table": "specTableRow",
+  quotes: "quoteRequest",
+};
+
+type RouteContext = { params: Promise<{ model: string }> };
+
+export async function GET(_req: Request, context: RouteContext) {
+  const { error } = await requireAdminApi();
+  if (error) return error;
+
+  const { model } = await context.params;
+  const key = MODEL_MAP[model];
+  if (!key) return NextResponse.json({ error: "Model không hợp lệ" }, { status: 400 });
+
+  // @ts-expect-error dynamic prisma
+  const items = await prisma[key].findMany({
+    orderBy: model === "quotes" ? { createdAt: "desc" } : { sortOrder: "asc" },
+  });
+  return NextResponse.json(items);
+}
+
+export async function POST(request: Request, context: RouteContext) {
+  const { error } = await requireAdminApi();
+  if (error) return error;
+
+  const { model } = await context.params;
+  const key = MODEL_MAP[model];
+  if (!key || model === "quotes") {
+    return NextResponse.json({ error: "Model không hỗ trợ tạo" }, { status: 400 });
+  }
+
+  const body = await request.json();
+  // @ts-expect-error dynamic prisma
+  const item = await prisma[key].create({ data: body });
+  return NextResponse.json(item);
+}

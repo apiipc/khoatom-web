@@ -1,0 +1,83 @@
+import Image from "next/image";
+import { CheckCircle } from "lucide-react";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ContactBox } from "@/components/ContactBox";
+import { QuickEstimator } from "@/components/QuickEstimator";
+import { PricingPageClient } from "@/components/PricingPageClient";
+import { getSiteData } from "@/lib/data";
+
+export const dynamic = "force-dynamic";
+
+const trustItems = [
+  "Thiết bị chính hãng 100%",
+  "Thi công chuyên nghiệp",
+  "Hỗ trợ vay vốn",
+  "Giám sát online 24/7",
+  "Bảo trì miễn phí 2 năm",
+];
+
+export default async function BaoGiaPage() {
+  const data = await getSiteData();
+  if (!data.settings) return null;
+  const s = data.settings;
+
+  return (
+    <>
+      <Header settings={s} navItems={data.navItems} />
+
+      <section className="relative min-h-[320px]">
+        <Image src={s.heroImage} alt="" fill className="object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/70 to-white/40" />
+        <div className="relative mx-auto max-w-7xl px-4 py-14">
+          <h1 className="text-3xl font-black text-khoatom-blue md:text-4xl">
+            {s.pricingHeroTitle.includes("lắp đặt") ? (
+              <>
+                {s.pricingHeroTitle.split("lắp đặt")[0]}
+                <span className="text-khoatom-red">lắp đặt{s.pricingHeroTitle.split("lắp đặt")[1]}</span>
+              </>
+            ) : (
+              s.pricingHeroTitle
+            )}
+          </h1>
+          <p className="mt-2 text-gray-600">{s.pricingHeroSubtitle}</p>
+          <ul className="mt-6 flex flex-wrap gap-4">
+            {["Tiết kiệm đến 95% tiền điện", "Hoàn vốn 4–6 năm", "Bảo hành đến 25 năm"].map((t) => (
+              <li key={t} className="flex items-center gap-2 text-sm font-medium">
+                <CheckCircle className="h-4 w-4 text-khoatom-green" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="grid gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <PricingPageClient packages={data.pricingPackages} comparisonRows={data.comparisonRows} />
+            </div>
+            <div className="space-y-6 lg:col-span-4">
+              <QuickEstimator />
+              <ContactBox settings={s} title="Liên hệ tư vấn & Báo giá" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t bg-gray-50 py-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-6 px-4">
+          {trustItems.map((t) => (
+            <div key={t} className="flex items-center gap-2 text-sm font-medium text-gray-700">
+              <CheckCircle className="h-5 w-5 text-khoatom-green" />
+              {t}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <Footer settings={s} navItems={data.navItems} />
+    </>
+  );
+}

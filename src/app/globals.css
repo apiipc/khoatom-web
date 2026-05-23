@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@source "../**/*.{js,ts,jsx,tsx}";
+
+@theme {
+  --color-khoatom-blue: #003da5;
+  --color-khoatom-red: #e31e24;
+  --color-khoatom-green: #28a745;
+  --color-khoatom-navy: #1a368d;
+  --color-khoatom-dark: #1a2332;
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #1a2332;
+  background: #fff;
+}
+
+.section-title {
+  @apply text-center text-2xl font-black text-khoatom-blue md:text-3xl;
+}
+
+.section-title::before,
+.section-title::after {
+  content: "";
+  display: inline-block;
+  width: 48px;
+  height: 2px;
+  background: var(--color-khoatom-blue);
+  vertical-align: middle;
+  margin: 0 12px;
+}

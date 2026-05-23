@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String   @default("Admin")
+  createdAt    DateTime @default(now())
+}
+
+model SiteSettings {
+  id                 String @id @default("main")
+  companyName        String
+  brandName          String
+  tagline            String
+  heroTitleBlue      String
+  heroTitleRed       String
+  heroSubtitle       String
+  heroImage          String @default("/hero.png")
+  logoUrl            String @default("/logo.jpg")
+  phone1             String
+  phone2             String
+  email              String
+  address            String
+  website            String @default("www.khoatom.com")
+  hours              String @default("Thứ 2 – Thứ 7: 8:00 – 17:30")
+  heroHighlights     String
+  pricingHeroTitle   String
+  pricingHeroSubtitle String
+  specsHeroTitle     String
+  specsHeroSubtitle  String
+  ctaText            String @default("Nhận tư vấn")
+}
+
+model NavItem {
+  id        String  @id @default(cuid())
+  label     String
+  href      String
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model Service {
+  id          String  @id @default(cuid())
+  title       String
+  description String
+  icon        String  @default("home")
+  imageUrl    String?
+  sortOrder   Int     @default(0)
+  active      Boolean @default(true)
+}
+
+model Benefit {
+  id        String @id @default(cuid())
+  value     String
+  label     String
+  sortOrder Int    @default(0)
+}
+
+model Project {
+  id          String  @id @default(cuid())
+  title       String
+  location    String?
+  capacity    String?
+  imageUrl    String?
+  sortOrder   Int     @default(0)
+  active      Boolean @default(true)
+}
+
+model ProcessStep {
+  id          String @id @default(cuid())
+  stepNumber  Int
+  title       String
+  description String?
+  icon        String @default("zap")
+  sortOrder   Int    @default(0)
+}
+
+model PricingPackage {
+  id        String  @id @default(cuid())
+  name      String
+  kwp       String
+  savings   String
+  price     String
+  features  String
+  imageUrl  String?
+  popular   Boolean @default(false)
+  sortOrder Int     @default(0)
+  active    Boolean @default(true)
+}
+
+model ComparisonRow {
+  id        String @id @default(cuid())
+  category  String
+  col1      String
+  col2      String
+  col3      String
+  sortOrder Int    @default(0)
+}
+
+model SpecSection {
+  id        String @id @default(cuid())
+  num       Int
+  title     String
+  items     String
+  sortOrder Int    @default(0)
+}
+
+model SpecTableRow {
+  id        String @id @default(cuid())
+  category  String
+  spec      String
+  note      String
+  sortOrder Int    @default(0)
+}
+
+model QuoteRequest {
+  id        String   @id @default(cuid())
+  fullName  String
+  phone     String
+  email     String?
+  company   String?
+  address   String?
+  capacity  String?
+  message   String?
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+}
