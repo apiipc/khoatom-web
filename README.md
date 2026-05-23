@@ -17,7 +17,9 @@ Website điện mặt trời KHOATOM với **quản trị đầy đủ**: đăng
 ```bash
 cd wed2
 npm install
-npm run db:push    # tạo prisma/dev.db
+npx vercel env pull .env.local   # Supabase + Blob (sau khi Connect to Project)
+npm run db:push                  # tạo bảng trên Postgres
+npm run db:seed                  # dữ liệu mẫu + admin
 npm run db:seed
 npm run dev        # tự chạy prisma generate trước khi start
 ```
@@ -46,7 +48,7 @@ npm run dev
 2. Import project trên Vercel, **Root Directory**: `wed2`
 3. Thêm biến môi trường:
    - `AUTH_SECRET` — chuỗi bí mật dài (≥ 32 ký tự)
-   - `DATABASE_URL` — dùng **Postgres** (Neon/Vercel Postgres). SQLite chỉ phù hợp chạy local
+   - `POSTGRES_PRISMA_URL` + `POSTGRES_URL_NON_POOLING` — từ Supabase (Vercel Storage)
    - `ADMIN_EMAIL`, `ADMIN_PASSWORD` — để seed lần đầu
 4. Build: `npm run build` (đã gồm `prisma generate`)
 5. Sau deploy, chạy seed một lần (terminal Vercel hoặc local trỏ `DATABASE_URL` production)
