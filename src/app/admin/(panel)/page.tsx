@@ -49,6 +49,13 @@ export default async function AdminDashboardPage() {
             </tr>
           </thead>
           <tbody>
+            {recentQuotes.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="py-8 text-center text-gray-500">
+                  Chưa có yêu cầu liên hệ — khách gửi form trên website sẽ hiện ở đây.
+                </td>
+              </tr>
+            ) : null}
             {recentQuotes.map((q) => (
               <tr key={q.id} className="border-b">
                 <td className="py-2 font-medium">{q.fullName}</td>

@@ -15,13 +15,15 @@ export function CrudTable({
   title,
   fields,
   defaults = {},
+  initialItems = [],
 }: {
   model: string;
   title: string;
   fields: Field[];
   defaults?: Record<string, unknown>;
+  initialItems?: Record<string, unknown>[];
 }) {
-  const [items, setItems] = useState<Record<string, unknown>[]>([]);
+  const [items, setItems] = useState<Record<string, unknown>[]>(initialItems);
   const [editing, setEditing] = useState<Record<string, unknown> | null>(null);
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState<Record<string, unknown>>(defaults);
@@ -31,8 +33,13 @@ export function CrudTable({
 
   async function load() {
     setLoading(true);
-    const res = await fetch(`/api/admin/${model}`);
-    if (res.ok) setItems(await res.json());
+    const res = await fetch(`/api/admin/${model}`, { credentials: "include" });
+    if (res.ok) {
+      setItems(await res.json());
+    } else if (items.length === 0) {
+      const err = await res.json().catch(() => ({}));
+      flash("err", (err as { error?: string }).error || "Không tải được dữ liệu. Thử đăng nhập lại.");
+    }
     setLoading(false);
   }
 
@@ -73,6 +80,7 @@ export function CrudTable({
       method,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
+      credentials: "include",
     });
     if (!res.ok) {
       const err = await res.json().catch(() => ({}));
@@ -101,7 +109,7 @@ export function CrudTable({
     try {
       const fd = new FormData();
       fd.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const res = await fetch("/api/upload", { method: "POST", body: fd, credentials: "include" });
       const data = await res.json();
       if (!res.ok) {
         flash("err", (data as { error?: string }).error || "Upload ảnh thất bại.");
@@ -238,6 +246,13 @@ export function CrudTable({
               </tr>
             </thead>
             <tbody>
+              {items.length === 0 && !loading ? (
+                <tr>
+                  <td colSpan={fields.slice(0, 4).length + 1} className="px-4 py-8 text-center text-gray-500">
+                    Chưa có mục nào. Bấm «Thêm mới» để tạo.
+                  </td>
+                </tr>
+              ) : null}
               {items.map((item) => (
                 <tr key={String(item.id)} className="border-t">
                   {fields.slice(0, 4).map((f) => (

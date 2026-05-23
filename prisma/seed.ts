@@ -56,10 +56,12 @@ async function main() {
   if ((await prisma.navItem.count()) === 0) {
     await prisma.navItem.createMany({ data: navDefaults });
   } else {
-    await prisma.navItem.updateMany({
-      where: { label: "Dịch vụ" },
-      data: { href: "/dich-vu" },
-    });
+    for (const n of navDefaults) {
+      await prisma.navItem.updateMany({
+        where: { label: n.label },
+        data: { href: n.href, active: true },
+      });
+    }
   }
 
   if ((await prisma.service.count()) === 0) {
@@ -197,14 +199,17 @@ async function main() {
     }
   }
 
-  if ((await prisma.specTableRow.count()) === 0) {
-    await prisma.specTableRow.createMany({
-      data: [
-        { category: "Tấm pin", spec: "Mono 550W, > 21%", note: "Tier 1", sortOrder: 1 },
-        { category: "Inverter", spec: "String 3 pha", note: "IP65", sortOrder: 2 },
-        { category: "Bảo hành", spec: "5–10 năm", note: "25 năm tấm pin", sortOrder: 6 },
-      ],
-    });
+  const specTableData = [
+    { category: "Tấm pin", spec: "Mono 550W, hiệu suất > 21%", note: "Tier 1", sortOrder: 1 },
+    { category: "Inverter", spec: "String / Central 3 pha", note: "IP65 trở lên", sortOrder: 2 },
+    { category: "Khung giá", spec: "Nhôm / thép mạ kẽm", note: "Chống ăn mòn", sortOrder: 3 },
+    { category: "Cáp DC/AC", spec: "Tiêu chuẩn TCVN", note: "Đúng tiết diện", sortOrder: 4 },
+    { category: "Giám sát", spec: "Web + Mobile app", note: "Cảnh báo realtime", sortOrder: 5 },
+    { category: "Bảo hành", spec: "5–10 năm thiết bị", note: "25 năm tấm pin", sortOrder: 6 },
+  ];
+  if ((await prisma.specTableRow.count()) < specTableData.length) {
+    await prisma.specTableRow.deleteMany();
+    await prisma.specTableRow.createMany({ data: specTableData });
   }
 
   if ((await prisma.processStep.count()) === 0) {

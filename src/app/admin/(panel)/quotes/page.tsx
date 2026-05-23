@@ -1,13 +1,7 @@
-"use client";
+import { loadAdminItems } from "@/lib/admin-models";
 
-import { useEffect, useState } from "react";
-
-export default function AdminQuotesPage() {
-  const [items, setItems] = useState<Record<string, unknown>[]>([]);
-
-  useEffect(() => {
-    fetch("/api/admin/quotes").then((r) => r.json()).then(setItems);
-  }, []);
+export default async function AdminQuotesPage() {
+  const items = await loadAdminItems("quotes");
 
   return (
     <div>
@@ -25,18 +19,26 @@ export default function AdminQuotesPage() {
             </tr>
           </thead>
           <tbody>
-            {items.map((q) => (
-              <tr key={String(q.id)} className="border-t">
-                <td className="px-4 py-3 font-medium">{String(q.fullName)}</td>
-                <td className="px-4 py-3">{String(q.phone)}</td>
-                <td className="px-4 py-3">{String(q.email || "—")}</td>
-                <td className="px-4 py-3">{String(q.company || "—")}</td>
-                <td className="px-4 py-3">{String(q.capacity || "—")}</td>
-                <td className="px-4 py-3 text-gray-500">
-                  {q.createdAt ? new Date(String(q.createdAt)).toLocaleString("vi-VN") : "—"}
+            {items.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
+                  Chưa có yêu cầu — khách gửi form liên hệ / báo giá trên website sẽ hiện tại đây.
                 </td>
               </tr>
-            ))}
+            ) : (
+              items.map((q) => (
+                <tr key={String(q.id)} className="border-t">
+                  <td className="px-4 py-3 font-medium">{String(q.fullName)}</td>
+                  <td className="px-4 py-3">{String(q.phone)}</td>
+                  <td className="px-4 py-3">{String(q.email || "—")}</td>
+                  <td className="px-4 py-3">{String(q.company || "—")}</td>
+                  <td className="px-4 py-3">{String(q.capacity || "—")}</td>
+                  <td className="px-4 py-3 text-gray-500">
+                    {q.createdAt ? new Date(String(q.createdAt)).toLocaleString("vi-VN") : "—"}
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </div>

@@ -1,10 +1,16 @@
 node_modules
 .next
-.env
-.env.local
 .DS_Store
 *.log
 prisma/dev.db-journal
+prisma/dev.db
 prisma/prisma/
 .vercel
-.env*
+
+# Secrets — không đưa lên Git (dùng Vercel / .env.local cục bộ)
+.env
+.env.*
+!.env.example
+
+# File lẻ không thuộc mã nguồn
+/*.pdf

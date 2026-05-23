@@ -2,10 +2,15 @@ import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import { saveUploadedFile } from "@/lib/upload-storage";
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   const admin = await requireAdmin();
   if (!admin) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { error: "Phiên đăng nhập không hợp lệ. Đăng xuất rồi đăng nhập lại (admin@khoatom.vn)." },
+      { status: 401 },
+    );
   }
 
   try {

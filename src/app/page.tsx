@@ -7,7 +7,6 @@ import {
   CheckCircle,
   Factory,
   Home,
-  Leaf,
   Monitor,
   Phone,
   Shield,
@@ -30,16 +29,40 @@ const serviceIcons: Record<string, ReactNode> = {
   farm: <Sun className="h-8 w-8" />,
 };
 
-export default async function HomePage() {
-  const data = await getSiteData();
-  if (!data.settings) {
-    return (
-      <div className="flex min-h-screen items-center justify-center p-8 text-center">
-        <p>
-          Chưa có dữ liệu. Chạy: <code className="rounded bg-gray-100 px-2">npm run db:push && npm run db:seed</code>
-        </p>
+function EmptyDataView({ dbError }: { dbError?: boolean }) {
+  return (
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-gray-50 p-8 text-center">
+      <p className="text-lg font-semibold text-khoatom-blue">Website đang tải dữ liệu…</p>
+      <p className="max-w-md text-sm text-gray-600">
+        {dbError
+          ? "Kết nối cơ sở dữ liệu tạm thời gián đoạn. Vui lòng tải lại trang sau vài giây."
+          : "Chưa có dữ liệu trên máy chủ. Liên hệ quản trị để khởi tạo nội dung."}
+      </p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link href="/" className="rounded-lg bg-khoatom-green px-5 py-2 text-sm font-bold text-white">
+          Tải lại trang chủ
+        </Link>
+        <Link href="/dich-vu" className="rounded-lg border px-5 py-2 text-sm font-semibold text-khoatom-blue">
+          Dịch vụ
+        </Link>
+        <Link href="/bao-gia" className="rounded-lg border px-5 py-2 text-sm font-semibold text-khoatom-blue">
+          Báo giá
+        </Link>
       </div>
-    );
+    </div>
+  );
+}
+
+export default async function HomePage() {
+  let data;
+  try {
+    data = await getSiteData();
+  } catch {
+    return <EmptyDataView dbError />;
+  }
+
+  if (!data.settings) {
+    return <EmptyDataView />;
   }
 
   const s = data.settings;
@@ -81,7 +104,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="dich-vu" className="py-16">
+      <section id="dich-vu-tom-tat" className="scroll-mt-24 py-16">
         <div className="mx-auto max-w-7xl px-4">
           <h2 className="section-title mb-10">DỊCH VỤ CỦA CHÚNG TÔI</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -126,58 +149,72 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="du-an" className="py-16">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <h3 className="mb-4 font-black text-khoatom-blue">DỰ ÁN TIÊU BIỂU</h3>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {data.projects.map((p) => (
-                <div key={p.id} className="overflow-hidden rounded-lg border bg-gray-100">
-                  <div className="relative aspect-video">
-                    {p.imageUrl ? (
-                      <Image src={p.imageUrl} alt={p.title} fill className="object-cover" />
-                    ) : (
-                      <div className="h-full w-full bg-gradient-to-br from-slate-300 to-slate-400" />
-                    )}
-                  </div>
-                  <p className="p-2 text-xs font-semibold">{p.title}</p>
+      <section id="du-an" className="scroll-mt-24 py-16">
+        <div className="mx-auto max-w-7xl px-4">
+          <h2 className="section-title mb-8">DỰ ÁN TIÊU BIỂU</h2>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {data.projects.map((p) => (
+              <div key={p.id} className="overflow-hidden rounded-lg border bg-gray-100">
+                <div className="relative aspect-video">
+                  {p.imageUrl ? (
+                    <Image src={p.imageUrl} alt={p.title} fill className="object-cover" />
+                  ) : (
+                    <div className="h-full w-full bg-gradient-to-br from-slate-300 to-slate-400" />
+                  )}
                 </div>
-              ))}
-            </div>
+                <p className="p-2 text-xs font-semibold">{p.title}</p>
+                {p.location && <p className="px-2 pb-2 text-xs text-gray-500">{p.location}</p>}
+              </div>
+            ))}
           </div>
-          <div id="bao-tri" className="lg:col-span-4">
-            <h3 className="mb-6 font-black text-khoatom-blue">QUY TRÌNH BẢO TRÌ</h3>
-            <div className="flex flex-wrap gap-4">
-              {data.processSteps.map((step) => (
-                <div key={step.id} className="flex flex-col items-center text-center">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-khoatom-blue text-sm font-bold text-white">
-                    {String(step.stepNumber).padStart(2, "0")}
-                  </div>
-                  <Zap className="my-2 h-5 w-5 text-khoatom-green" />
-                  <p className="max-w-[90px] text-xs font-medium">{step.title}</p>
+        </div>
+      </section>
+
+      <section id="bao-tri" className="scroll-mt-24 border-y bg-gray-50 py-16">
+        <div className="mx-auto max-w-7xl px-4">
+          <h2 className="section-title mb-10">QUY TRÌNH BẢO TRÌ</h2>
+          <div className="flex flex-wrap justify-center gap-8">
+            {data.processSteps.map((step) => (
+              <div key={step.id} className="flex max-w-[140px] flex-col items-center text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-khoatom-blue text-lg font-bold text-white">
+                  {String(step.stepNumber).padStart(2, "0")}
                 </div>
-              ))}
-            </div>
+                <Zap className="my-3 h-6 w-6 text-khoatom-green" />
+                <p className="text-sm font-semibold text-khoatom-blue">{step.title}</p>
+                {step.description && <p className="mt-1 text-xs text-gray-600">{step.description}</p>}
+              </div>
+            ))}
           </div>
-          <div id="lien-he" className="lg:col-span-3">
+        </div>
+      </section>
+
+      <section id="lien-he" className="scroll-mt-24 py-16">
+        <div className="mx-auto max-w-7xl px-4">
+          <h2 className="section-title mb-8">LIÊN HỆ TƯ VẤN</h2>
+          <div className="mx-auto max-w-md">
             <ContactBox settings={s} />
           </div>
         </div>
       </section>
 
-      <section id="gioi-thieu" className="bg-khoatom-blue py-12 text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-8 px-4 text-center">
-          {[
-            { icon: Zap, text: "Giải pháp tối ưu – Hiệu quả cao" },
-            { icon: Building2, text: "Thi công chuyên nghiệp" },
-            { icon: Shield, text: "Vận hành bền vững" },
-            { icon: Factory, text: "Đồng hành dài lâu" },
-          ].map(({ icon: Icon, text }) => (
-            <div key={text} className="flex items-center gap-2">
-              <Icon className="h-6 w-6 text-khoatom-green" />
-              <span className="font-semibold">{text}</span>
-            </div>
-          ))}
+      <section id="gioi-thieu" className="scroll-mt-24 bg-khoatom-blue py-16 text-white">
+        <div className="mx-auto max-w-7xl px-4 text-center">
+          <h2 className="mb-4 text-2xl font-black md:text-3xl">GIỚI THIỆU {s.brandName}</h2>
+          <p className="mx-auto mb-2 max-w-2xl text-blue-100">{s.tagline}</p>
+          <p className="mx-auto mb-10 max-w-3xl text-sm text-blue-100/90">{s.companyName}</p>
+          <div className="flex flex-wrap items-center justify-center gap-8">
+            {[
+              { icon: Zap, text: "Giải pháp tối ưu – Hiệu quả cao" },
+              { icon: Building2, text: "Thi công chuyên nghiệp" },
+              { icon: Shield, text: "Vận hành bền vững" },
+              { icon: Factory, text: "Đồng hành dài lâu" },
+            ].map(({ icon: Icon, text }) => (
+              <div key={text} className="flex items-center gap-2">
+                <Icon className="h-6 w-6 text-khoatom-green" />
+                <span className="font-semibold">{text}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

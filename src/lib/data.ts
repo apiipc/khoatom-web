@@ -2,30 +2,35 @@ import { prisma } from "./prisma";
 
 export { parseLines, parseHighlights } from "./parse";
 
-export async function getSiteData() {
-  const [
-    settings,
-    navItems,
-    services,
-    benefits,
-    projects,
-    processSteps,
-    pricingPackages,
-    comparisonRows,
-    specSections,
-    specTableRows,
-  ] = await Promise.all([
-    prisma.siteSettings.findUnique({ where: { id: "main" } }),
-    prisma.navItem.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
-    prisma.service.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
-    prisma.benefit.findMany({ orderBy: { sortOrder: "asc" } }),
-    prisma.project.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
-    prisma.processStep.findMany({ orderBy: { sortOrder: "asc" } }),
-    prisma.pricingPackage.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
-    prisma.comparisonRow.findMany({ orderBy: { sortOrder: "asc" } }),
-    prisma.specSection.findMany({ orderBy: { sortOrder: "asc" } }),
-    prisma.specTableRow.findMany({ orderBy: { sortOrder: "asc" } }),
-  ]);
+const empty = {
+  settings: null,
+  navItems: [],
+  services: [],
+  benefits: [],
+  projects: [],
+  processSteps: [],
+  pricingPackages: [],
+  comparisonRows: [],
+  specSections: [],
+  specTableRows: [],
+};
+
+async function loadAll() {
+  const settings = await prisma.siteSettings.findUnique({ where: { id: "main" } });
+  if (!settings) return { ...empty, settings: null };
+
+  const [navItems, services, benefits, projects, processSteps, pricingPackages, comparisonRows, specSections, specTableRows] =
+    await Promise.all([
+      prisma.navItem.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
+      prisma.service.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
+      prisma.benefit.findMany({ orderBy: { sortOrder: "asc" } }),
+      prisma.project.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
+      prisma.processStep.findMany({ orderBy: { sortOrder: "asc" } }),
+      prisma.pricingPackage.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
+      prisma.comparisonRow.findMany({ orderBy: { sortOrder: "asc" } }),
+      prisma.specSection.findMany({ orderBy: { sortOrder: "asc" } }),
+      prisma.specTableRow.findMany({ orderBy: { sortOrder: "asc" } }),
+    ]);
 
   return {
     settings,
@@ -39,4 +44,20 @@ export async function getSiteData() {
     specSections,
     specTableRows,
   };
+}
+
+/** Tải CMS — thử lại khi Supabase pooler tạm lỗi (Vercel serverless). */
+export async function getSiteData() {
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await loadAll();
+    } catch (err) {
+      console.error(`getSiteData attempt ${attempt}/${maxAttempts}:`, err);
+      if (attempt < maxAttempts) {
+        await new Promise((r) => setTimeout(r, 200 * attempt));
+      }
+    }
+  }
+  return empty;
 }

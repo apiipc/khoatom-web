@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CheckCircle } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -19,7 +20,16 @@ const trustItems = [
 
 export default async function BaoGiaPage() {
   const data = await getSiteData();
-  if (!data.settings) return null;
+  if (!data.settings) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
+        <p className="text-gray-600">Không tải được dữ liệu. Vui lòng thử lại sau.</p>
+        <Link href="/" className="font-semibold text-khoatom-blue">
+          Về trang chủ
+        </Link>
+      </div>
+    );
+  }
   const s = data.settings;
 
   return (

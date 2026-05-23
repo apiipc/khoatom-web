@@ -21,7 +21,7 @@ export default function AdminSettingsPage() {
   async function upload(file: File, key: string) {
     const fd = new FormData();
     fd.append("file", file);
-    const res = await fetch("/api/upload", { method: "POST", body: fd });
+    const res = await fetch("/api/upload", { method: "POST", body: fd, credentials: "include" });
     const data = await res.json();
     if (!res.ok) {
       alert((data as { error?: string }).error || "Upload ảnh thất bại");

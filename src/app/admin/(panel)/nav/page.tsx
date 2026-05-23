@@ -1,11 +1,14 @@
 import { CrudTable } from "@/components/admin/CrudTable";
+import { loadAdminItems } from "@/lib/admin-models";
 
-export default function AdminNavPage() {
+export default async function AdminNavPage() {
+  const initialItems = await loadAdminItems("nav");
   return (
     <CrudTable
       model="nav"
       title="Menu website"
       defaults={{ active: true, sortOrder: 0 }}
+      initialItems={initialItems}
       fields={[
         { key: "label", label: "Nhãn" },
         { key: "href", label: "Đường dẫn" },

@@ -1,6 +1,30 @@
-/** Chuẩn hóa link menu (sửa dữ liệu cũ /#dich-vu trong DB). */
+/** Chuẩn hóa link menu (sửa dữ liệu cũ trong DB). */
 export function resolveNavHref(label: string, href: string): string {
+  if (label === "Trang chủ") return "/";
   if (label === "Dịch vụ") return "/dich-vu";
-  if (href === "/#dich-vu" || href.includes("#dich-vu")) return "/dich-vu";
+  if (href === "/#dich-vu" || href.includes("#dich-vu") || href === "/thong-so") return "/dich-vu";
+  if (label === "Báo giá") return "/bao-gia";
+  if (href === "/bao-gia" || href.endsWith("/bao-gia")) return "/bao-gia";
+  if (label === "Dự án") return "/#du-an";
+  if (label === "Bảo trì") return "/#bao-tri";
+  if (label === "Giới thiệu") return "/#gioi-thieu";
+  if (label === "Liên hệ") return "/#lien-he";
   return href;
+}
+
+export function getHashFromHref(href: string): string | null {
+  const i = href.indexOf("#");
+  if (i === -1) return null;
+  return href.slice(i + 1);
+}
+
+export function getPathFromHref(href: string): string {
+  const i = href.indexOf("#");
+  const path = i === -1 ? href : href.slice(0, i);
+  return path || "/";
+}
+
+export function isHomeHashLink(href: string): boolean {
+  const path = getPathFromHref(href);
+  return path === "/" && getHashFromHref(href) !== null;
 }

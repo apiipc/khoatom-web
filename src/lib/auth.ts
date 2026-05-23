@@ -20,7 +20,7 @@ export async function createSession(adminId: string, email: string) {
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.VERCEL === "1" || process.env.NODE_ENV === "production",
     sameSite: "lax",
     maxAge: 60 * 60 * 24 * 7,
     path: "/",
@@ -59,5 +59,10 @@ export async function verifyLogin(email: string, password: string) {
 export async function requireAdmin() {
   const session = await getSession();
   if (!session) return null;
-  return prisma.admin.findUnique({ where: { id: session.adminId } });
+
+  const byId = await prisma.admin.findUnique({ where: { id: session.adminId } });
+  if (byId) return byId;
+
+  // Cookie cũ sau khi đổi DB — tìm lại theo email
+  return prisma.admin.findUnique({ where: { email: session.email } });
 }
