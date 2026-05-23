@@ -106,11 +106,12 @@ model ComparisonRow {
 }
 
 model SpecSection {
-  id        String @id @default(cuid())
+  id        String  @id @default(cuid())
   num       Int
   title     String
   items     String
-  sortOrder Int    @default(0)
+  imageUrl  String?
+  sortOrder Int     @default(0)
 }
 
 model SpecTableRow {

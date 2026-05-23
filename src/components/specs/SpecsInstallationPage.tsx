@@ -89,7 +89,7 @@ function renderCardContent(sec: SpecSection) {
             </div>
             <div className="relative min-h-[140px] flex-1 overflow-hidden rounded-md sm:min-h-[160px]">
               <Image
-                src="/specs/03_survey_process_card.png"
+                src={sec.imageUrl || "/specs/03_survey_process_card.png"}
                 alt="Khảo sát hiện trường"
                 fill
                 className="object-cover object-right"
@@ -113,7 +113,7 @@ function renderCardContent(sec: SpecSection) {
             </div>
             <div className="relative h-28 w-full shrink-0 sm:h-auto sm:w-36">
               <Image
-                src="/specs/05_main_equipment_card.png"
+                src={sec.imageUrl || "/specs/05_main_equipment_card.png"}
                 alt="Thiết bị"
                 fill
                 className="object-contain object-center"
@@ -131,7 +131,7 @@ function renderCardContent(sec: SpecSection) {
             </div>
             <div className="relative h-32 w-full sm:w-40">
               <Image
-                src="/specs/06_roof_area_requirement_card.png"
+                src={sec.imageUrl || "/specs/06_roof_area_requirement_card.png"}
                 alt="Diện tích mái"
                 fill
                 className="object-contain"
@@ -149,7 +149,7 @@ function renderCardContent(sec: SpecSection) {
             </div>
             <div className="relative h-36 flex-1 lg:h-32">
               <Image
-                src="/specs/07_optimal_orientation_card.png"
+                src={sec.imageUrl || "/specs/07_optimal_orientation_card.png"}
                 alt="Hướng lắp đặt"
                 fill
                 className="object-contain object-center"
@@ -163,7 +163,7 @@ function renderCardContent(sec: SpecSection) {
         <SpecCardShell num={6} {...shellProps} className="sm:col-span-2">
           <div className="relative mx-auto aspect-[2.4/1] w-full max-w-3xl">
             <Image
-              src="/specs/08_wiring_diagram_card.png"
+              src={sec.imageUrl || "/specs/08_wiring_diagram_card.png"}
               alt="Sơ đồ đấu nối"
               fill
               className="object-contain"
@@ -187,7 +187,7 @@ function renderCardContent(sec: SpecSection) {
             </div>
             <div className="relative h-24 w-24 shrink-0">
               <Image
-                src="/specs/09_safety_standards_card.png"
+                src={sec.imageUrl || "/specs/09_safety_standards_card.png"}
                 alt="An toàn"
                 fill
                 className="object-contain object-right"
