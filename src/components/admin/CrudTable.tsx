@@ -1,14 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
-import { Plus, Pencil, Trash2, Save, X } from "lucide-react";
+import { Loader2, Plus, Pencil, Trash2, Save, X } from "lucide-react";
 
 type Field = {
   key: string;
   label: string;
   type?: "text" | "number" | "textarea" | "boolean" | "image";
 };
+
+function normalizeForm(fields: Field[], form: Record<string, unknown>) {
+  const data = { ...form };
+  fields.forEach((f) => {
+    if (f.type === "number" && data[f.key] !== undefined && data[f.key] !== "") {
+      data[f.key] = Number(data[f.key]);
+    }
+    if (f.type === "boolean") data[f.key] = Boolean(data[f.key]);
+  });
+  return data;
+}
 
 export function CrudTable({
   model,
@@ -27,30 +38,15 @@ export function CrudTable({
   const [editing, setEditing] = useState<Record<string, unknown> | null>(null);
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState<Record<string, unknown>>(defaults);
-  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
-  async function load() {
-    setLoading(true);
-    const res = await fetch(`/api/admin/${model}`, { credentials: "include" });
-    if (res.ok) {
-      setItems(await res.json());
-    } else if (items.length === 0) {
-      const err = await res.json().catch(() => ({}));
-      flash("err", (err as { error?: string }).error || "Không tải được dữ liệu. Thử đăng nhập lại.");
-    }
-    setLoading(false);
-  }
-
-  useEffect(() => {
-    load();
-  }, [model]);
-
-  function flash(type: "ok" | "err", text: string) {
+  const flash = useCallback((type: "ok" | "err", text: string) => {
     setMessage({ type, text });
-    setTimeout(() => setMessage(null), 5000);
-  }
+    setTimeout(() => setMessage(null), 4000);
+  }, []);
 
   function startCreate() {
     setCreating(true);
@@ -69,38 +65,59 @@ export function CrudTable({
   async function save() {
     const url = editing ? `/api/admin/${model}/${editing.id}` : `/api/admin/${model}`;
     const method = editing ? "PUT" : "POST";
-    const data = { ...form };
-    fields.forEach((f) => {
-      if (f.type === "number" && data[f.key] !== undefined && data[f.key] !== "") {
-        data[f.key] = Number(data[f.key]);
+    const data = normalizeForm(fields, form);
+
+    setSaving(true);
+    setMessage(null);
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        flash("err", (err as { error?: string }).error || "Lưu thất bại. Kiểm tra dữ liệu và thử lại.");
+        return;
       }
-      if (f.type === "boolean") data[f.key] = Boolean(data[f.key]);
-    });
-    const res = await fetch(url, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-      credentials: "include",
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      flash("err", (err as { error?: string }).error || "Lưu thất bại. Kiểm tra dữ liệu và thử lại.");
-      return;
+      const saved = (await res.json()) as Record<string, unknown>;
+      setItems((prev) => {
+        if (editing) return prev.map((i) => (i.id === saved.id ? saved : i));
+        return [...prev, saved];
+      });
+      flash("ok", "Đã lưu.");
+      setCreating(false);
+      setEditing(null);
+    } catch {
+      flash("err", "Không kết nối được máy chủ.");
+    } finally {
+      setSaving(false);
     }
-    flash("ok", "Đã lưu thành công.");
-    setCreating(false);
-    setEditing(null);
-    load();
   }
 
   async function remove(id: string) {
     if (!confirm("Xóa mục này?")) return;
-    const res = await fetch(`/api/admin/${model}/${id}`, { method: "DELETE" });
-    if (!res.ok) {
-      flash("err", "Xóa thất bại.");
-      return;
+    const prev = items;
+    setDeletingId(id);
+    setItems((list) => list.filter((i) => String(i.id) !== id));
+    try {
+      const res = await fetch(`/api/admin/${model}/${id}`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+      if (!res.ok) {
+        setItems(prev);
+        flash("err", "Xóa thất bại.");
+        return;
+      }
+      flash("ok", "Đã xóa.");
+    } catch {
+      setItems(prev);
+      flash("err", "Không kết nối được máy chủ.");
+    } finally {
+      setDeletingId(null);
     }
-    load();
   }
 
   async function uploadImage(file: File, key: string) {
@@ -116,7 +133,7 @@ export function CrudTable({
         return;
       }
       setForm((f) => ({ ...f, [key]: data.url }));
-      flash("ok", "Đã tải ảnh lên. Bấm «Lưu» để áp dụng lên website.");
+      flash("ok", "Đã tải ảnh. Bấm «Lưu» để áp dụng.");
     } catch {
       flash("err", "Không kết nối được máy chủ upload.");
     } finally {
@@ -131,8 +148,10 @@ export function CrudTable({
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-black text-khoatom-blue">{title}</h1>
         <button
+          type="button"
           onClick={startCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-khoatom-green px-4 py-2 text-sm font-bold text-white"
+          disabled={saving}
+          className="inline-flex items-center gap-2 rounded-lg bg-khoatom-green px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
         >
           <Plus className="h-4 w-4" /> Thêm mới
         </button>
@@ -172,7 +191,7 @@ export function CrudTable({
                     <input
                       type="file"
                       accept="image/*"
-                      disabled={uploading}
+                      disabled={uploading || saving}
                       onChange={(e) => {
                         const f = e.target.files?.[0];
                         if (f) void uploadImage(f, field.key);
@@ -182,19 +201,13 @@ export function CrudTable({
                     {uploading ? <p className="mt-1 text-xs text-gray-500">Đang tải ảnh…</p> : null}
                     {form[field.key] ? (
                       <div className="mt-2">
-                        <p className="mb-1 text-xs text-gray-500 break-all">{String(form[field.key])}</p>
+                        <p className="mb-1 break-all text-xs text-gray-500">{String(form[field.key])}</p>
                         <div className="relative h-24 w-40 overflow-hidden rounded border bg-gray-50">
-                          <Image
-                            src={String(form[field.key])}
-                            alt="Preview"
-                            fill
-                            className="object-contain"
-                            unoptimized
-                          />
+                          <Image src={String(form[field.key])} alt="Preview" fill className="object-contain" unoptimized />
                         </div>
                       </div>
                     ) : (
-                      <p className="mt-1 text-xs text-amber-700">Chưa có ảnh — chọn file để upload, sau đó bấm Lưu.</p>
+                      <p className="mt-1 text-xs text-amber-700">Chọn file → Lưu.</p>
                     )}
                   </div>
                 ) : (
@@ -210,51 +223,55 @@ export function CrudTable({
           </div>
           <div className="mt-4 flex gap-2">
             <button
+              type="button"
               onClick={() => void save()}
-              disabled={uploading}
-              className="inline-flex items-center gap-1 rounded-lg bg-khoatom-green px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+              disabled={uploading || saving}
+              className="inline-flex items-center gap-1 rounded-lg bg-khoatom-green px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
             >
-              <Save className="h-4 w-4" /> Lưu
+              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
+              {saving ? "Đang lưu…" : "Lưu"}
             </button>
             <button
+              type="button"
+              disabled={saving}
               onClick={() => {
                 setCreating(false);
                 setEditing(null);
                 setMessage(null);
               }}
-              className="rounded-lg border px-4 py-2 text-sm"
+              className="rounded-lg border px-4 py-2 text-sm disabled:opacity-60"
             >
-              <X className="h-4 w-4 inline" /> Hủy
+              <X className="inline h-4 w-4" /> Hủy
             </button>
           </div>
         </div>
       )}
 
-      {loading ? (
-        <p>Đang tải...</p>
-      ) : (
-        <div className="overflow-x-auto rounded-xl border bg-white shadow-sm">
-          <table className="w-full text-sm">
-            <thead className="bg-gray-50">
+      <div className="overflow-x-auto rounded-xl border bg-white shadow-sm">
+        <table className="w-full text-sm">
+          <thead className="bg-gray-50">
+            <tr>
+              {fields.slice(0, 4).map((f) => (
+                <th key={f.key} className="px-4 py-3 text-left font-semibold">
+                  {f.label}
+                </th>
+              ))}
+              <th className="px-4 py-3 text-right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.length === 0 ? (
               <tr>
-                {fields.slice(0, 4).map((f) => (
-                  <th key={f.key} className="px-4 py-3 text-left font-semibold">
-                    {f.label}
-                  </th>
-                ))}
-                <th className="px-4 py-3 text-right">Thao tác</th>
+                <td colSpan={fields.slice(0, 4).length + 1} className="px-4 py-8 text-center text-gray-500">
+                  Chưa có mục nào. Bấm «Thêm mới» để tạo.
+                </td>
               </tr>
-            </thead>
-            <tbody>
-              {items.length === 0 && !loading ? (
-                <tr>
-                  <td colSpan={fields.slice(0, 4).length + 1} className="px-4 py-8 text-center text-gray-500">
-                    Chưa có mục nào. Bấm «Thêm mới» để tạo.
-                  </td>
-                </tr>
-              ) : null}
-              {items.map((item) => (
-                <tr key={String(item.id)} className="border-t">
+            ) : null}
+            {items.map((item) => {
+              const id = String(item.id);
+              const isDeleting = deletingId === id;
+              return (
+                <tr key={id} className={`border-t ${isDeleting ? "opacity-40" : ""}`}>
                   {fields.slice(0, 4).map((f) => (
                     <td key={f.key} className="max-w-[200px] truncate px-4 py-3">
                       {f.type === "image" && item[f.key] ? (
@@ -268,24 +285,28 @@ export function CrudTable({
                   ))}
                   <td className="px-4 py-3 text-right">
                     <button
+                      type="button"
+                      disabled={saving || isDeleting}
                       onClick={() => startEdit(item)}
-                      className="rounded p-1 text-khoatom-blue hover:bg-blue-50"
+                      className="rounded p-1 text-khoatom-blue hover:bg-blue-50 disabled:opacity-40"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
                     <button
-                      onClick={() => void remove(String(item.id))}
-                      className="ml-1 rounded p-1 text-red-600 hover:bg-red-50"
+                      type="button"
+                      disabled={saving || isDeleting}
+                      onClick={() => void remove(id)}
+                      className="ml-1 rounded p-1 text-red-600 hover:bg-red-50 disabled:opacity-40"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      {isDeleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                     </button>
                   </td>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

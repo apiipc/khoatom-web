@@ -75,6 +75,11 @@ export async function getSiteData() {
   return getCachedSiteData();
 }
 
+/** Làm mới cache trang public — không chặn phản hồi admin. */
 export function revalidateSiteData() {
-  revalidateTag(SITE_DATA_TAG);
+  try {
+    revalidateTag(SITE_DATA_TAG);
+  } catch (e) {
+    console.error("revalidateSiteData:", e);
+  }
 }

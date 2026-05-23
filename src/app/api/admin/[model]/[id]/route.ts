@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin-api";
 import { sanitizeAdminBody } from "@/lib/admin-data";
@@ -30,7 +31,7 @@ export async function PUT(request: Request, context: RouteContext) {
   const body = sanitizeAdminBody(await request.json());
   // @ts-expect-error dynamic prisma
   const item = await prisma[key].update({ where: { id }, data: body });
-  revalidateSiteData();
+  after(() => revalidateSiteData());
   return NextResponse.json(item);
 }
 
@@ -44,6 +45,6 @@ export async function DELETE(_req: Request, context: RouteContext) {
 
   // @ts-expect-error dynamic prisma
   await prisma[key].delete({ where: { id } });
-  revalidateSiteData();
+  after(() => revalidateSiteData());
   return NextResponse.json({ ok: true });
 }

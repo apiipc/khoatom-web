@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin-api";
 import { revalidateSiteData } from "@/lib/data";
@@ -18,6 +19,6 @@ export async function PUT(request: Request) {
     where: { id: "main" },
     data: body,
   });
-  revalidateSiteData();
+  after(() => revalidateSiteData());
   return NextResponse.json(settings);
 }
