@@ -22,8 +22,13 @@ export default function AdminSettingsPage() {
     const fd = new FormData();
     fd.append("file", file);
     const res = await fetch("/api/upload", { method: "POST", body: fd });
-    const { url } = await res.json();
-    setForm((f) => ({ ...f, [key]: url }));
+    const data = await res.json();
+    if (!res.ok) {
+      alert((data as { error?: string }).error || "Upload ảnh thất bại");
+      return;
+    }
+    setForm((f) => ({ ...f, [key]: data.url }));
+    alert("Đã tải ảnh. Bấm «Lưu cài đặt» để áp dụng.");
   }
 
   async function save() {

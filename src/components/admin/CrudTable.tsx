@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Plus, Pencil, Trash2, Save, X } from "lucide-react";
 
 type Field = {
@@ -25,6 +26,8 @@ export function CrudTable({
   const [creating, setCreating] = useState(false);
   const [form, setForm] = useState<Record<string, unknown>>(defaults);
   const [loading, setLoading] = useState(true);
+  const [uploading, setUploading] = useState(false);
+  const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   async function load() {
     setLoading(true);
@@ -37,16 +40,23 @@ export function CrudTable({
     load();
   }, [model]);
 
+  function flash(type: "ok" | "err", text: string) {
+    setMessage({ type, text });
+    setTimeout(() => setMessage(null), 5000);
+  }
+
   function startCreate() {
     setCreating(true);
     setEditing(null);
     setForm({ ...defaults });
+    setMessage(null);
   }
 
   function startEdit(item: Record<string, unknown>) {
     setEditing(item);
     setCreating(false);
     setForm({ ...item });
+    setMessage(null);
   }
 
   async function save() {
@@ -54,10 +64,22 @@ export function CrudTable({
     const method = editing ? "PUT" : "POST";
     const data = { ...form };
     fields.forEach((f) => {
-      if (f.type === "number" && data[f.key] !== undefined) data[f.key] = Number(data[f.key]);
+      if (f.type === "number" && data[f.key] !== undefined && data[f.key] !== "") {
+        data[f.key] = Number(data[f.key]);
+      }
       if (f.type === "boolean") data[f.key] = Boolean(data[f.key]);
     });
-    await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const res = await fetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      flash("err", (err as { error?: string }).error || "Lưu thất bại. Kiểm tra dữ liệu và thử lại.");
+      return;
+    }
+    flash("ok", "Đã lưu thành công.");
     setCreating(false);
     setEditing(null);
     load();
@@ -65,16 +87,33 @@ export function CrudTable({
 
   async function remove(id: string) {
     if (!confirm("Xóa mục này?")) return;
-    await fetch(`/api/admin/${model}/${id}`, { method: "DELETE" });
+    const res = await fetch(`/api/admin/${model}/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      flash("err", "Xóa thất bại.");
+      return;
+    }
     load();
   }
 
   async function uploadImage(file: File, key: string) {
-    const fd = new FormData();
-    fd.append("file", file);
-    const res = await fetch("/api/upload", { method: "POST", body: fd });
-    const { url } = await res.json();
-    setForm((f) => ({ ...f, [key]: url }));
+    setUploading(true);
+    setMessage(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        flash("err", (data as { error?: string }).error || "Upload ảnh thất bại.");
+        return;
+      }
+      setForm((f) => ({ ...f, [key]: data.url }));
+      flash("ok", "Đã tải ảnh lên. Bấm «Lưu» để áp dụng lên website.");
+    } catch {
+      flash("err", "Không kết nối được máy chủ upload.");
+    } finally {
+      setUploading(false);
+    }
   }
 
   const showForm = creating || editing;
@@ -90,6 +129,16 @@ export function CrudTable({
           <Plus className="h-4 w-4" /> Thêm mới
         </button>
       </div>
+
+      {message && (
+        <p
+          className={`mb-4 rounded-lg px-4 py-2 text-sm ${
+            message.type === "ok" ? "bg-green-50 text-green-800" : "bg-red-50 text-red-800"
+          }`}
+        >
+          {message.text}
+        </p>
+      )}
 
       {showForm && (
         <div className="mb-6 rounded-xl border bg-white p-6 shadow-sm">
@@ -112,8 +161,33 @@ export function CrudTable({
                   />
                 ) : field.type === "image" ? (
                   <div>
-                    <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && uploadImage(e.target.files[0], field.key)} />
-                    {form[field.key] ? <p className="mt-1 text-xs text-gray-500">{String(form[field.key])}</p> : null}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={uploading}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) void uploadImage(f, field.key);
+                        e.target.value = "";
+                      }}
+                    />
+                    {uploading ? <p className="mt-1 text-xs text-gray-500">Đang tải ảnh…</p> : null}
+                    {form[field.key] ? (
+                      <div className="mt-2">
+                        <p className="mb-1 text-xs text-gray-500 break-all">{String(form[field.key])}</p>
+                        <div className="relative h-24 w-40 overflow-hidden rounded border bg-gray-50">
+                          <Image
+                            src={String(form[field.key])}
+                            alt="Preview"
+                            fill
+                            className="object-contain"
+                            unoptimized
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="mt-1 text-xs text-amber-700">Chưa có ảnh — chọn file để upload, sau đó bấm Lưu.</p>
+                    )}
                   </div>
                 ) : (
                   <input
@@ -127,10 +201,21 @@ export function CrudTable({
             ))}
           </div>
           <div className="mt-4 flex gap-2">
-            <button onClick={save} className="inline-flex items-center gap-1 rounded-lg bg-khoatom-green px-4 py-2 text-sm font-bold text-white">
+            <button
+              onClick={() => void save()}
+              disabled={uploading}
+              className="inline-flex items-center gap-1 rounded-lg bg-khoatom-green px-4 py-2 text-sm font-bold text-white disabled:opacity-50"
+            >
               <Save className="h-4 w-4" /> Lưu
             </button>
-            <button onClick={() => { setCreating(false); setEditing(null); }} className="rounded-lg border px-4 py-2 text-sm">
+            <button
+              onClick={() => {
+                setCreating(false);
+                setEditing(null);
+                setMessage(null);
+              }}
+              className="rounded-lg border px-4 py-2 text-sm"
+            >
               <X className="h-4 w-4 inline" /> Hủy
             </button>
           </div>
@@ -145,7 +230,9 @@ export function CrudTable({
             <thead className="bg-gray-50">
               <tr>
                 {fields.slice(0, 4).map((f) => (
-                  <th key={f.key} className="px-4 py-3 text-left font-semibold">{f.label}</th>
+                  <th key={f.key} className="px-4 py-3 text-left font-semibold">
+                    {f.label}
+                  </th>
                 ))}
                 <th className="px-4 py-3 text-right">Thao tác</th>
               </tr>
@@ -155,14 +242,26 @@ export function CrudTable({
                 <tr key={String(item.id)} className="border-t">
                   {fields.slice(0, 4).map((f) => (
                     <td key={f.key} className="max-w-[200px] truncate px-4 py-3">
-                      {f.type === "boolean" ? (item[f.key] ? "✓" : "—") : String(item[f.key] ?? "")}
+                      {f.type === "image" && item[f.key] ? (
+                        <span className="text-green-700">✓ có ảnh</span>
+                      ) : f.type === "boolean" ? (
+                        item[f.key] ? "✓" : "—"
+                      ) : (
+                        String(item[f.key] ?? "")
+                      )}
                     </td>
                   ))}
                   <td className="px-4 py-3 text-right">
-                    <button onClick={() => startEdit(item)} className="rounded p-1 text-khoatom-blue hover:bg-blue-50">
+                    <button
+                      onClick={() => startEdit(item)}
+                      className="rounded p-1 text-khoatom-blue hover:bg-blue-50"
+                    >
                       <Pencil className="h-4 w-4" />
                     </button>
-                    <button onClick={() => remove(String(item.id))} className="ml-1 rounded p-1 text-red-600 hover:bg-red-50">
+                    <button
+                      onClick={() => void remove(String(item.id))}
+                      className="ml-1 rounded p-1 text-red-600 hover:bg-red-50"
+                    >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </td>

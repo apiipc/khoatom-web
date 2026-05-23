@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import path from "path";
 import { requireAdmin } from "@/lib/auth";
+import { saveUploadedFile } from "@/lib/upload-storage";
 
 export async function POST(request: Request) {
   const admin = await requireAdmin();
@@ -9,20 +8,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const formData = await request.formData();
-  const file = formData.get("file") as File | null;
-  if (!file) {
-    return NextResponse.json({ error: "Không có file" }, { status: 400 });
+  try {
+    const formData = await request.formData();
+    const file = formData.get("file") as File | null;
+    if (!file || file.size === 0) {
+      return NextResponse.json({ error: "Không có file" }, { status: 400 });
+    }
+
+    const url = await saveUploadedFile(file);
+    return NextResponse.json({ url });
+  } catch (err) {
+    console.error("Upload failed:", err);
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Upload thất bại" },
+      { status: 500 },
+    );
   }
-
-  const bytes = await file.arrayBuffer();
-  const buffer = Buffer.from(bytes);
-  const ext = path.extname(file.name) || ".jpg";
-  const filename = `${Date.now()}-${Math.random().toString(36).slice(2)}${ext}`;
-  const uploadDir = path.join(process.cwd(), "public", "uploads");
-
-  await mkdir(uploadDir, { recursive: true });
-  await writeFile(path.join(uploadDir, filename), buffer);
-
-  return NextResponse.json({ url: `/uploads/${filename}` });
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin-api";
+import { sanitizeAdminBody } from "@/lib/admin-data";
 import { prisma } from "@/lib/prisma";
 
 const MODEL_MAP: Record<string, keyof typeof prisma> = {
@@ -25,7 +26,7 @@ export async function PUT(request: Request, context: RouteContext) {
   const key = MODEL_MAP[model];
   if (!key) return NextResponse.json({ error: "Model không hợp lệ" }, { status: 400 });
 
-  const body = await request.json();
+  const body = sanitizeAdminBody(await request.json());
   // @ts-expect-error dynamic prisma
   const item = await prisma[key].update({ where: { id }, data: body });
   return NextResponse.json(item);
