@@ -3,14 +3,14 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
 import type { NavItem, SiteSettings } from "@prisma/client";
 import { getHashFromHref, resolveNavHref } from "@/lib/nav";
-import { scrollToSectionId } from "@/components/HashScrollHandler";
+import { SiteNavLink } from "@/components/SiteNavLink";
 import { cn } from "@/lib/utils";
 
-function NavLink({
+function NavItemLink({
   item,
   pathname,
   urlHash,
@@ -34,32 +34,16 @@ function NavLink({
     (item.label === "Báo giá" && pathname === "/bao-gia") ||
     (hashId && pathname === "/" && urlHash === `#${hashId}`);
 
-  const className = cn(
-    "block py-2 text-sm font-medium transition-colors lg:inline-block lg:py-0",
-    active ? "text-khoatom-blue lg:border-b-2 lg:border-khoatom-blue lg:pb-0.5" : "text-gray-700 hover:text-khoatom-blue",
-  );
-
-  // Mục có # trên trang chủ: cuộn tại chỗ, không chặn điều hướng sang trang khác
-  if (hashId && pathname === "/") {
-    return (
-      <a
-        href={href}
-        className={className}
-        onClick={(e) => {
-          e.preventDefault();
-          onNavigate?.();
-          scrollToSectionId(hashId);
-        }}
-      >
-        {item.label}
-      </a>
-    );
-  }
-
   return (
-    <Link href={href} className={className} onClick={() => onNavigate?.()}>
-      {item.label}
-    </Link>
+    <SiteNavLink
+      label={item.label}
+      href={item.href}
+      onNavigate={onNavigate}
+      className={cn(
+        "block py-2 text-sm font-medium transition-colors lg:inline-block lg:py-0",
+        active ? "text-khoatom-blue lg:border-b-2 lg:border-khoatom-blue lg:pb-0.5" : "text-gray-700 hover:text-khoatom-blue",
+      )}
+    />
   );
 }
 
@@ -73,6 +57,7 @@ export function Header({
   activeNavLabel?: string;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [urlHash, setUrlHash] = useState("");
 
@@ -85,23 +70,40 @@ export function Header({
 
   const sortedNav = [...navItems].sort((a, b) => a.sortOrder - b.sortOrder);
 
+  const goHome = () => {
+    setMenuOpen(false);
+    if (pathname === "/") {
+      window.history.replaceState(null, "", "/");
+      setUrlHash("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      router.push("/");
+    }
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setMenuOpen(false)}>
+        <Link
+          href="/"
+          prefetch
+          className="flex shrink-0 items-center gap-2"
+          onClick={(e) => {
+            if (pathname === "/") {
+              e.preventDefault();
+              goHome();
+            } else {
+              setMenuOpen(false);
+            }
+          }}
+        >
           <Image src={settings.logoUrl} alt={settings.brandName} width={52} height={52} className="h-12 w-12 object-contain" />
           <span className="text-2xl font-black tracking-wide text-khoatom-red">{settings.brandName}</span>
         </Link>
 
         <nav className="hidden items-center gap-5 lg:flex">
           {sortedNav.map((item) => (
-            <NavLink
-              key={item.id}
-              item={item}
-              pathname={pathname}
-              urlHash={urlHash}
-              activeNavLabel={activeNavLabel}
-            />
+            <NavItemLink key={item.id} item={item} pathname={pathname} urlHash={urlHash} activeNavLabel={activeNavLabel} />
           ))}
         </nav>
 
@@ -127,7 +129,7 @@ export function Header({
       {menuOpen && (
         <nav className="border-t bg-white px-4 py-3 lg:hidden">
           {sortedNav.map((item) => (
-            <NavLink
+            <NavItemLink
               key={item.id}
               item={item}
               pathname={pathname}

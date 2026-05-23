@@ -1,8 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Facebook, Linkedin, Youtube } from "lucide-react";
 import type { NavItem, SiteSettings } from "@prisma/client";
-import { resolveNavHref } from "@/lib/nav";
+import { SiteNavLink } from "@/components/SiteNavLink";
 
 export function Footer({ settings, navItems }: { settings: SiteSettings; navItems: NavItem[] }) {
   return (
@@ -33,9 +32,7 @@ export function Footer({ settings, navItems }: { settings: SiteSettings; navItem
           <ul className="space-y-1 text-sm text-blue-100">
             {navItems.map((n) => (
               <li key={n.id}>
-                <Link href={resolveNavHref(n.label, n.href)} className="hover:text-white">
-                  {n.label}
-                </Link>
+                <SiteNavLink label={n.label} href={n.href} className="hover:text-white" />
               </li>
             ))}
           </ul>

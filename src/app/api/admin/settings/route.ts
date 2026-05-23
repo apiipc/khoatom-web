@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/admin-api";
+import { revalidateSiteData } from "@/lib/data";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
@@ -17,5 +18,6 @@ export async function PUT(request: Request) {
     where: { id: "main" },
     data: body,
   });
+  revalidateSiteData();
   return NextResponse.json(settings);
 }

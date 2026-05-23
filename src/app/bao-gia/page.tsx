@@ -8,7 +8,7 @@ import { QuickEstimator } from "@/components/QuickEstimator";
 import { PricingPageClient } from "@/components/PricingPageClient";
 import { getSiteData } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const trustItems = [
   "Thiết bị chính hãng 100%",

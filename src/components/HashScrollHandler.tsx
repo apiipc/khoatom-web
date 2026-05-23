@@ -17,12 +17,10 @@ export function HashScrollHandler() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const t = window.setTimeout(scrollToHash, 100);
-    window.addEventListener("hashchange", scrollToHash);
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener("hashchange", scrollToHash);
-    };
+    const run = () => requestAnimationFrame(scrollToHash);
+    run();
+    window.addEventListener("hashchange", run);
+    return () => window.removeEventListener("hashchange", run);
   }, [pathname]);
 
   return null;
@@ -30,8 +28,8 @@ export function HashScrollHandler() {
 
 export function scrollToSectionId(id: string) {
   const el = document.getElementById(id);
-  if (el) {
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.pushState(null, "", `/#${id}`);
-  }
+  if (!el) return;
+  window.history.pushState(null, "", `/#${id}`);
+  window.dispatchEvent(new Event("hashchange"));
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
 }

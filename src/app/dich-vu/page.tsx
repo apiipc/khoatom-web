@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { SpecsInstallationPage } from "@/components/specs/SpecsInstallationPage";
 import { getSiteData } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function DichVuPage() {
   const data = await getSiteData();

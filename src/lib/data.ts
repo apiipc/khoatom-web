@@ -1,6 +1,10 @@
+import { unstable_cache } from "next/cache";
+import { revalidateTag } from "next/cache";
 import { prisma } from "./prisma";
 
 export { parseLines, parseHighlights } from "./parse";
+
+export const SITE_DATA_TAG = "site-data";
 
 const empty = {
   settings: null,
@@ -46,8 +50,7 @@ async function loadAll() {
   };
 }
 
-/** Tải CMS — thử lại khi Supabase pooler tạm lỗi (Vercel serverless). */
-export async function getSiteData() {
+async function loadAllWithRetry() {
   const maxAttempts = 3;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -60,4 +63,18 @@ export async function getSiteData() {
     }
   }
   return empty;
+}
+
+const getCachedSiteData = unstable_cache(loadAllWithRetry, ["khoatom-site-data"], {
+  revalidate: 60,
+  tags: [SITE_DATA_TAG],
+});
+
+/** Tải CMS — cache 60s để chuyển trang nhanh; admin gọi revalidateSiteData() sau khi sửa. */
+export async function getSiteData() {
+  return getCachedSiteData();
+}
+
+export function revalidateSiteData() {
+  revalidateTag(SITE_DATA_TAG);
 }

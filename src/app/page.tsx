@@ -20,7 +20,7 @@ import { ContactBox } from "@/components/ContactBox";
 import { HomeHashRedirect } from "@/components/HomeHashRedirect";
 import { getSiteData, parseHighlights } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 const serviceIcons: Record<string, ReactNode> = {
   home: <Home className="h-8 w-8" />,
