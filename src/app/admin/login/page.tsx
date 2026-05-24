@@ -7,7 +7,7 @@ import Image from "next/image";
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("admin@khoatom.vn");
-  const [password, setPassword] = useState("admin123");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -45,7 +45,6 @@ export default function AdminLoginPage() {
         <button type="submit" disabled={loading} className="w-full rounded-lg bg-khoatom-green py-3 font-bold text-white disabled:opacity-60">
           {loading ? "Đang đăng nhập..." : "Đăng nhập"}
         </button>
-        <p className="mt-4 text-center text-xs text-gray-400">Mặc định sau seed: admin@khoatom.vn / admin123</p>
       </form>
     </div>
   );
