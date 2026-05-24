@@ -11,6 +11,25 @@ const LOADERS: Record<string, () => Promise<Record<string, unknown>[]>> = {
   specs: async () => prisma.specSection.findMany({ orderBy: { sortOrder: "asc" } }),
   "spec-table": async () => prisma.specTableRow.findMany({ orderBy: { sortOrder: "asc" } }),
   quotes: async () => prisma.quoteRequest.findMany({ orderBy: { createdAt: "desc" } }),
+  "calculator-params": async () => prisma.calculatorParam.findMany({ orderBy: { sortOrder: "asc" } }),
+  "evn-rates": async () => prisma.evnElectricityRate.findMany({ orderBy: { sortOrder: "asc" } }),
+  "hgd-params": async () =>
+    prisma.calculatorParam.findMany({
+      where: { OR: [{ category: "hgd" }, { category: "shared" }] },
+      orderBy: { sortOrder: "asc" },
+    }),
+  "hkd-params": async () =>
+    prisma.calculatorParam.findMany({
+      where: { OR: [{ category: "hkd" }, { category: "shared" }] },
+      orderBy: { sortOrder: "asc" },
+    }),
+  "hgd-battery": async () =>
+    prisma.calculatorBatteryRow.findMany({ where: { sheet: "HGĐ" }, orderBy: { sortOrder: "asc" } }),
+  "hkd-battery": async () =>
+    prisma.calculatorBatteryRow.findMany({ where: { sheet: "HKD" }, orderBy: { sortOrder: "asc" } }),
+  "customer-fields": async () => prisma.customerInputField.findMany({ orderBy: { sortOrder: "asc" } }),
+  "calculator-docs": async () =>
+    prisma.calculatorDocRow.findMany({ orderBy: [{ section: "asc" }, { sortOrder: "asc" }] }),
 };
 
 export async function loadAdminItems(model: string) {

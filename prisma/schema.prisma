@@ -135,3 +135,67 @@ model QuoteRequest {
   status    String   @default("new")
   createdAt DateTime @default(now())
 }
+
+/// Dòng pin lưu trữ — sheet HGĐ / HKD (cột E, hàng 8–13)
+model CalculatorBatteryRow {
+  id         String @id @default(cuid())
+  sheet      String
+  excelRow   Int
+  batteryKwh Float
+  sortOrder  Int    @default(0)
+}
+
+/// Biểu giá điện EVN — sheet EVN trong Excel
+model EvnElectricityRate {
+  id                    String  @id @default(cuid())
+  excelRow              Int?
+  segment               String  @default("other")
+  voltageLevel          String?
+  label                 String
+  timeSlot              String?
+  category              String
+  tierMaxKwh            Int?
+  pricePerKwh           Float?
+  referenceBill         Float?
+  referenceDaytimeRatio Float?
+  description           String?
+  sortOrder             Int     @default(0)
+}
+
+/// Tham số công thức — sheet HGĐ / HKD (category: hgd | hkd | shared)
+model CalculatorParam {
+  id        String @id @default(cuid())
+  key       String @unique
+  label     String
+  value     Float
+  unit      String @default("")
+  category  String @default("shared")
+  sheet     String @default("HGĐ/HKD")
+  sortOrder Int    @default(0)
+}
+
+/// Ô nhập khách hàng — sheet khách hàng
+model CustomerInputField {
+  id           String @id @default(cuid())
+  key          String @unique
+  label        String
+  cellRef      String?
+  inputType    String @default("text")
+  options      String?
+  defaultValue String?
+  helpText     String?
+  sortOrder    Int    @default(0)
+}
+
+/// Giải thích công thức — sheet Giải thích dữ liệu
+model CalculatorDocRow {
+  id            String @id @default(cuid())
+  section       String
+  sortOrder     Int
+  parameter     String
+  cellRef       String?
+  dataSource    String?
+  usage         String?
+  controlNote   String?
+  relatedResult String?
+}

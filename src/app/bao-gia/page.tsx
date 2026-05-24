@@ -7,6 +7,7 @@ import { ContactBox } from "@/components/ContactBox";
 import { QuickEstimator } from "@/components/QuickEstimator";
 import { PricingPageClient } from "@/components/PricingPageClient";
 import { getSiteData } from "@/lib/data";
+import { loadCalculatorParams } from "@/lib/calculator-params";
 
 export const revalidate = 60;
 
@@ -19,7 +20,7 @@ const trustItems = [
 ];
 
 export default async function BaoGiaPage() {
-  const data = await getSiteData();
+  const [data, calculatorParams] = await Promise.all([getSiteData(), loadCalculatorParams()]);
   if (!data.settings) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
@@ -69,7 +70,7 @@ export default async function BaoGiaPage() {
               <PricingPageClient packages={data.pricingPackages} comparisonRows={data.comparisonRows} />
             </div>
             <div className="space-y-6 lg:col-span-4">
-              <QuickEstimator />
+              <QuickEstimator params={calculatorParams} />
               <ContactBox settings={s} title="Liên hệ tư vấn & Báo giá" />
             </div>
           </div>

@@ -15,6 +15,9 @@ import {
   LogOut,
   Phone,
   Award,
+  Calculator,
+  Zap,
+  FileSpreadsheet,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -22,6 +25,11 @@ const NAV = [
   { href: "/admin", label: "Tổng quan", icon: LayoutDashboard },
   { href: "/admin/settings", label: "Cài đặt & ảnh", icon: Settings },
   { href: "/admin/pricing", label: "Báo giá", icon: DollarSign },
+  { href: "/admin/evn-rates", label: "Excel: EVN", icon: Zap },
+  { href: "/admin/hgd-params", label: "Excel: HGĐ", icon: FileSpreadsheet },
+  { href: "/admin/hkd-params", label: "Excel: HKD", icon: FileSpreadsheet },
+  { href: "/admin/customer-fields", label: "Excel: Khách hàng", icon: Calculator },
+  { href: "/admin/calculator-docs", label: "Excel: Giải thích", icon: ListOrdered },
   { href: "/admin/comparison", label: "Bảng so sánh", icon: Table },
   { href: "/admin/specs", label: "Thông số lắp đặt", icon: ListOrdered },
   { href: "/admin/spec-table", label: "Bảng kỹ thuật", icon: Shield },

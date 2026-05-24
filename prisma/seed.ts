@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import excelSeed from "./excel-seed.json";
 
 const prisma = new PrismaClient();
 
@@ -233,6 +234,23 @@ async function main() {
       ],
     });
   }
+
+  // Dữ liệu máy tính giá điện từ Excel (4 sheet + giải thích)
+  await prisma.evnElectricityRate.deleteMany();
+  await prisma.calculatorParam.deleteMany();
+  await prisma.calculatorBatteryRow.deleteMany();
+  await prisma.customerInputField.deleteMany();
+  await prisma.calculatorDocRow.deleteMany();
+
+  await prisma.evnElectricityRate.createMany({ data: excelSeed.evn });
+  await prisma.calculatorParam.createMany({ data: excelSeed.calculatorParams });
+  await prisma.calculatorBatteryRow.createMany({ data: excelSeed.batteryRows });
+  await prisma.customerInputField.createMany({ data: excelSeed.fields });
+  await prisma.calculatorDocRow.createMany({ data: excelSeed.docs });
+
+  console.log(
+    `   Excel: ${excelSeed.evn.length} EVN, ${excelSeed.calculatorParams.length} tham số, ${excelSeed.batteryRows.length} dòng pin, ${excelSeed.fields.length} ô nhập, ${excelSeed.docs.length} giải thích`,
+  );
 
   console.log("✅ Seed hoàn tất");
   console.log(`   Đăng nhập admin: ${email} / ${password}`);

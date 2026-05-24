@@ -16,6 +16,14 @@ const MODEL_MAP: Record<string, keyof typeof prisma> = {
   specs: "specSection",
   "spec-table": "specTableRow",
   quotes: "quoteRequest",
+  "calculator-params": "calculatorParam",
+  "evn-rates": "evnElectricityRate",
+  "hgd-params": "calculatorParam",
+  "hkd-params": "calculatorParam",
+  "hgd-battery": "calculatorBatteryRow",
+  "hkd-battery": "calculatorBatteryRow",
+  "customer-fields": "customerInputField",
+  "calculator-docs": "calculatorDocRow",
 };
 
 type RouteContext = { params: Promise<{ model: string }> };
@@ -30,7 +38,12 @@ export async function GET(_req: Request, context: RouteContext) {
 
   // @ts-expect-error dynamic prisma
   const items = await prisma[key].findMany({
-    orderBy: model === "quotes" ? { createdAt: "desc" } : { sortOrder: "asc" },
+    orderBy:
+      model === "quotes"
+        ? { createdAt: "desc" }
+        : model === "calculator-docs"
+          ? [{ section: "asc" }, { sortOrder: "asc" }]
+          : { sortOrder: "asc" },
   });
   return NextResponse.json(items);
 }
