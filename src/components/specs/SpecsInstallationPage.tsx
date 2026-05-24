@@ -258,10 +258,11 @@ export function SpecsInstallationPage({
           src="/specs/02_hero_technical_banner.png"
           alt=""
           fill
-          className="object-cover object-center"
+          className="object-cover object-right"
           priority
+          sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-white/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 py-10 md:py-14">
           <h1 className="max-w-3xl text-2xl font-black uppercase leading-tight text-khoatom-navy md:text-[2rem]">
             {settings.specsHeroTitle}
