@@ -19,6 +19,7 @@ import { Footer } from "@/components/Footer";
 import { ContactBox } from "@/components/ContactBox";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { ProcessSection } from "@/components/ProcessSection";
+import { HeroTitle } from "@/components/HeroTitle";
 import { HomeHashRedirect } from "@/components/HomeHashRedirect";
 import { getSiteData, parseHighlights } from "@/lib/data";
 
@@ -80,11 +81,7 @@ export default async function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 lg:py-24">
           <div className="max-w-2xl text-white">
-            <h1 className="mb-4 text-3xl font-black leading-tight md:text-4xl lg:text-5xl">
-              <span className="text-blue-200">{s.heroTitleBlue}</span>
-              <br />
-              <span className="text-khoatom-red">{s.heroTitleRed}</span>
-            </h1>
+            <HeroTitle blue={s.heroTitleBlue} red={s.heroTitleRed} />
             {s.heroSubtitle && <p className="mb-6 text-blue-100">{s.heroSubtitle}</p>}
             <ul className="mb-8 space-y-2">
               {highlights.map((h) => (
