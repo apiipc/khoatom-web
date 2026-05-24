@@ -18,6 +18,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactBox } from "@/components/ContactBox";
 import { BenefitsSection } from "@/components/BenefitsSection";
+import { ProcessSection } from "@/components/ProcessSection";
 import { HomeHashRedirect } from "@/components/HomeHashRedirect";
 import { getSiteData, parseHighlights } from "@/lib/data";
 
@@ -157,23 +158,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="bao-tri" className="scroll-mt-24 border-y bg-gray-50 py-16">
-        <div className="mx-auto max-w-7xl px-4">
-          <h2 className="section-title mb-10">QUY TRÌNH BẢO TRÌ</h2>
-          <div className="flex flex-wrap justify-center gap-8">
-            {data.processSteps.map((step) => (
-              <div key={step.id} className="flex max-w-[140px] flex-col items-center text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-khoatom-blue text-lg font-bold text-white">
-                  {String(step.stepNumber).padStart(2, "0")}
-                </div>
-                <Zap className="my-3 h-6 w-6 text-khoatom-green" />
-                <p className="text-sm font-semibold text-khoatom-blue">{step.title}</p>
-                {step.description && <p className="mt-1 text-xs text-gray-600">{step.description}</p>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ProcessSection steps={data.processSteps} />
 
       <section id="lien-he" className="scroll-mt-24 py-16">
         <div className="mx-auto max-w-7xl px-4">
