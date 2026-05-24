@@ -17,6 +17,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactBox } from "@/components/ContactBox";
+import { BenefitsSection } from "@/components/BenefitsSection";
 import { HomeHashRedirect } from "@/components/HomeHashRedirect";
 import { getSiteData, parseHighlights } from "@/lib/data";
 
@@ -133,21 +134,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-y bg-gray-50 py-12">
-        <div className="mx-auto max-w-7xl px-4">
-          <h2 className="section-title mb-10">LỢI ÍCH VƯỢT TRỘI KHI CHỌN KHOATOM</h2>
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-5">
-            {data.benefits.map((b) => (
-              <div key={b.id} className="text-center">
-                <div className="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-full border-4 border-khoatom-green bg-white shadow">
-                  <span className="text-lg font-black text-khoatom-green">{b.value}</span>
-                </div>
-                <p className="text-sm font-medium text-gray-700">{b.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <BenefitsSection benefits={data.benefits} />
 
       <section id="du-an" className="scroll-mt-24 py-16">
         <div className="mx-auto max-w-7xl px-4">
