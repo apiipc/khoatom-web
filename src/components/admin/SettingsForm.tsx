@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { adminFetch, validateUploadFile } from "@/lib/admin-fetch";
+import { adminFetch } from "@/lib/admin-fetch";
+import { uploadAdminImage, validateUploadFile } from "@/lib/upload-image";
 import { Save, Upload, Loader2 } from "lucide-react";
 import Image from "next/image";
 
@@ -66,17 +67,15 @@ export function SettingsForm({ initial }: { initial: Record<string, unknown> }) 
       return;
     }
     setUploadingKey(key);
-    const fd = new FormData();
-    fd.append("file", file);
-    const { ok, data } = await adminFetch("/api/upload", { method: "POST", body: fd });
-    if (!ok) {
-      setMessage({ type: "err", text: String(data.error || "Upload thất bại") });
+    try {
+      const url = await uploadAdminImage(file);
+      setForm((f) => ({ ...f, [key]: url }));
+      setMessage({ type: "ok", text: "Đã tải ảnh. Bấm «Lưu» để áp dụng." });
+    } catch (err) {
+      setMessage({ type: "err", text: err instanceof Error ? err.message : "Upload thất bại" });
+    } finally {
       setUploadingKey(null);
-      return;
     }
-    setForm((f) => ({ ...f, [key]: data.url }));
-    setMessage({ type: "ok", text: "Đã tải ảnh. Bấm «Lưu» để áp dụng." });
-    setUploadingKey(null);
   }
 
   async function save() {

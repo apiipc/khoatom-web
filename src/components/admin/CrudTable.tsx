@@ -3,7 +3,8 @@
 import { useCallback, useState } from "react";
 import Image from "next/image";
 import { Loader2, Plus, Pencil, Trash2, Save, X } from "lucide-react";
-import { adminFetch, validateUploadFile } from "@/lib/admin-fetch";
+import { adminFetch } from "@/lib/admin-fetch";
+import { uploadAdminImage, validateUploadFile } from "@/lib/upload-image";
 
 type Field = {
   key: string;
@@ -115,17 +116,15 @@ export function CrudTable({
     }
     setUploading(true);
     setMessage(null);
-    const fd = new FormData();
-    fd.append("file", file);
-    const { ok, data } = await adminFetch("/api/upload", { method: "POST", body: fd });
-    if (!ok) {
-      flash("err", String(data.error || "Upload ảnh thất bại."));
+    try {
+      const url = await uploadAdminImage(file);
+      setForm((f) => ({ ...f, [key]: url }));
+      flash("ok", "Đã tải ảnh. Bấm «Lưu» để áp dụng.");
+    } catch (err) {
+      flash("err", err instanceof Error ? err.message : "Upload ảnh thất bại.");
+    } finally {
       setUploading(false);
-      return;
     }
-    setForm((f) => ({ ...f, [key]: data.url }));
-    flash("ok", "Đã tải ảnh. Bấm «Lưu» để áp dụng.");
-    setUploading(false);
   }
 
   const showForm = creating || editing;
@@ -185,7 +184,9 @@ export function CrudTable({
                         e.target.value = "";
                       }}
                     />
-                    {uploading ? <p className="mt-1 text-xs text-gray-500">Đang tải ảnh…</p> : null}
+                    {uploading ? (
+                      <p className="mt-1 text-xs text-gray-500">Đang tải ảnh lên (hỗ trợ tới 50MB)…</p>
+                    ) : null}
                     {form[field.key] ? (
                       <div className="mt-2">
                         <p className="mb-1 break-all text-xs text-gray-500">{String(form[field.key])}</p>
