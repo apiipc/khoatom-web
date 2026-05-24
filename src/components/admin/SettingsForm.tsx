@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { adminFetch, validateUploadFile } from "@/lib/admin-fetch";
 import { Save, Upload, Loader2 } from "lucide-react";
 import Image from "next/image";
 
@@ -59,48 +60,41 @@ export function SettingsForm({ initial }: { initial: Record<string, unknown> }) 
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   async function upload(file: File, key: string) {
-    setUploadingKey(key);
-    try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: fd, credentials: "include" });
-      const data = await res.json();
-      if (!res.ok) {
-        setMessage({ type: "err", text: (data as { error?: string }).error || "Upload thất bại" });
-        return;
-      }
-      setForm((f) => ({ ...f, [key]: data.url }));
-      setMessage({ type: "ok", text: "Đã tải ảnh. Bấm «Lưu» để áp dụng." });
-    } catch {
-      setMessage({ type: "err", text: "Không kết nối được máy chủ." });
-    } finally {
-      setUploadingKey(null);
+    const invalid = validateUploadFile(file);
+    if (invalid) {
+      setMessage({ type: "err", text: invalid });
+      return;
     }
+    setUploadingKey(key);
+    const fd = new FormData();
+    fd.append("file", file);
+    const { ok, data } = await adminFetch("/api/upload", { method: "POST", body: fd });
+    if (!ok) {
+      setMessage({ type: "err", text: String(data.error || "Upload thất bại") });
+      setUploadingKey(null);
+      return;
+    }
+    setForm((f) => ({ ...f, [key]: data.url }));
+    setMessage({ type: "ok", text: "Đã tải ảnh. Bấm «Lưu» để áp dụng." });
+    setUploadingKey(null);
   }
 
   async function save() {
     setSaving(true);
     setMessage(null);
-    try {
-      const res = await fetch("/api/admin/settings", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-        credentials: "include",
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        setMessage({ type: "err", text: (err as { error?: string }).error || "Lưu thất bại" });
-        return;
-      }
-      const saved = await res.json();
-      setForm(saved);
-      setMessage({ type: "ok", text: "Đã lưu cài đặt." });
-    } catch {
-      setMessage({ type: "err", text: "Không kết nối được máy chủ." });
-    } finally {
+    const { ok, data } = await adminFetch("/api/admin/settings", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(form),
+    });
+    if (!ok) {
+      setMessage({ type: "err", text: String(data.error || "Lưu thất bại") });
       setSaving(false);
+      return;
     }
+    setForm(data);
+    setMessage({ type: "ok", text: "Đã lưu cài đặt." });
+    setSaving(false);
   }
 
   return (

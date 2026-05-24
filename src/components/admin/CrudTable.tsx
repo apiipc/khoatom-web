@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import Image from "next/image";
 import { Loader2, Plus, Pencil, Trash2, Save, X } from "lucide-react";
+import { adminFetch, validateUploadFile } from "@/lib/admin-fetch";
 
 type Field = {
   key: string;
@@ -69,31 +70,25 @@ export function CrudTable({
 
     setSaving(true);
     setMessage(null);
-    try {
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-        credentials: "include",
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        flash("err", (err as { error?: string }).error || "Lưu thất bại. Kiểm tra dữ liệu và thử lại.");
-        return;
-      }
-      const saved = (await res.json()) as Record<string, unknown>;
-      setItems((prev) => {
-        if (editing) return prev.map((i) => (i.id === saved.id ? saved : i));
-        return [...prev, saved];
-      });
-      flash("ok", "Đã lưu.");
-      setCreating(false);
-      setEditing(null);
-    } catch {
-      flash("err", "Không kết nối được máy chủ.");
-    } finally {
+    const { ok, data: result } = await adminFetch(url, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (!ok) {
+      flash("err", String(result.error || "Lưu thất bại."));
       setSaving(false);
+      return;
     }
+    const saved = result as Record<string, unknown>;
+    setItems((prev) => {
+      if (editing) return prev.map((i) => (i.id === saved.id ? saved : i));
+      return [...prev, saved];
+    });
+    flash("ok", "Đã lưu.");
+    setCreating(false);
+    setEditing(null);
+    setSaving(false);
   }
 
   async function remove(id: string) {
@@ -101,44 +96,36 @@ export function CrudTable({
     const prev = items;
     setDeletingId(id);
     setItems((list) => list.filter((i) => String(i.id) !== id));
-    try {
-      const res = await fetch(`/api/admin/${model}/${id}`, {
-        method: "DELETE",
-        credentials: "include",
-      });
-      if (!res.ok) {
-        setItems(prev);
-        flash("err", "Xóa thất bại.");
-        return;
-      }
-      flash("ok", "Đã xóa.");
-    } catch {
+    const { ok } = await adminFetch(`/api/admin/${model}/${id}`, { method: "DELETE" });
+    if (!ok) {
       setItems(prev);
-      flash("err", "Không kết nối được máy chủ.");
-    } finally {
+      flash("err", "Xóa thất bại.");
       setDeletingId(null);
+      return;
     }
+    flash("ok", "Đã xóa.");
+    setDeletingId(null);
   }
 
   async function uploadImage(file: File, key: string) {
+    const invalid = validateUploadFile(file);
+    if (invalid) {
+      flash("err", invalid);
+      return;
+    }
     setUploading(true);
     setMessage(null);
-    try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: fd, credentials: "include" });
-      const data = await res.json();
-      if (!res.ok) {
-        flash("err", (data as { error?: string }).error || "Upload ảnh thất bại.");
-        return;
-      }
-      setForm((f) => ({ ...f, [key]: data.url }));
-      flash("ok", "Đã tải ảnh. Bấm «Lưu» để áp dụng.");
-    } catch {
-      flash("err", "Không kết nối được máy chủ upload.");
-    } finally {
+    const fd = new FormData();
+    fd.append("file", file);
+    const { ok, data } = await adminFetch("/api/upload", { method: "POST", body: fd });
+    if (!ok) {
+      flash("err", String(data.error || "Upload ảnh thất bại."));
       setUploading(false);
+      return;
     }
+    setForm((f) => ({ ...f, [key]: data.url }));
+    flash("ok", "Đã tải ảnh. Bấm «Lưu» để áp dụng.");
+    setUploading(false);
   }
 
   const showForm = creating || editing;
