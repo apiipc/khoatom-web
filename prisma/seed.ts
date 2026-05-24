@@ -31,7 +31,7 @@ async function main() {
       phone2: "0918.765.432",
       email: "info@khoatom.com",
       address: "Khu công nghiệp VSIP II, Bình Dương",
-      website: "www.khoatom.com",
+      website: "khoatom.io.vn",
       hours: "Thứ 2 – Thứ 7: 8:00 – 17:30",
       heroHighlights: "Tiết kiệm chi phí điện,Vận hành ổn định,Phát triển bền vững",
       pricingHeroTitle: "Bảng báo giá lắp đặt điện mặt trời",
