@@ -11,6 +11,7 @@ prisma/prisma/
 .env
 .env.*
 !.env.example
+.cursor/mcp.json
 
 # File lẻ không thuộc mã nguồn
 /*.pdf
