@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: SITE_URL },
+  verification: {
+    google: "B7Q3o3ghzuvU2MVPUnBK3zMosvu3EcIuJmd1BYyMwrE",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
