@@ -21,7 +21,7 @@ export function QuickEstimator({ params }: { params: CalculatorParams }) {
   const [electricityType, setElectricityType] = useState<ElectricityType>("residential");
   const [phase, setPhase] = useState<PhaseType>("single");
   const [batteryKwh, setBatteryKwh] = useState<number>(0);
-  const [goal, setGoal] = useState<InvestmentGoal>("max_savings");
+  const [goal, setGoal] = useState<InvestmentGoal>("fast_payback");
   const [showResult, setShowResult] = useState(false);
 
   const result = useMemo(() => {
@@ -120,7 +120,6 @@ export function QuickEstimator({ params }: { params: CalculatorParams }) {
           <legend className="text-xs font-medium text-gray-600">Mục tiêu đầu tư</legend>
           {(
             [
-              ["max_savings", "Tiết kiệm tối đa"],
               ["fast_payback", "Hoàn vốn nhanh"],
               ["with_battery", "Có pin lưu trữ"],
             ] as const
@@ -207,23 +206,6 @@ export function QuickEstimator({ params }: { params: CalculatorParams }) {
                   </div>
                 )}
 
-                {goal === "max_savings" && (() => {
-                  const validPlans = result.plans.filter((p) => p.monthlySavings != null && p.investmentCost != null);
-                  const selectedPlan = validPlans.find((p) => p.selected);
-                  const fastestPlan = [...validPlans].sort((a, b) => (a.paybackYears ?? 999) - (b.paybackYears ?? 999))[0];
-                  if (!selectedPlan || !fastestPlan || selectedPlan.batteryKwh === fastestPlan.batteryKwh) return null;
-
-                  return (
-                    <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-                      <p className="font-semibold">Vì sao chi phí cao hơn gói “Hoàn vốn nhanh”?</p>
-                      <p className="mt-1">
-                        Mục tiêu “Tiết kiệm tối đa” ưu tiên mức tiết kiệm hàng tháng cao nhất nên hệ thống thường chọn bộ lưu điện lớn hơn (
-                        {selectedPlan.batteryKwh} kWh). Vì vậy chi phí đầu tư ban đầu sẽ cao hơn phương án “Hoàn vốn nhanh” (thường chọn{" "}
-                        {fastestPlan.batteryKwh} kWh) để rút ngắn thời gian hoàn vốn.
-                      </p>
-                    </div>
-                  );
-                })()}
               </>
             )}
           </div>
