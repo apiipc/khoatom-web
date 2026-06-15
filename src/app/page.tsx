@@ -6,9 +6,11 @@ import {
   Building2,
   CheckCircle,
   Factory,
+  Gauge,
   Home,
   Monitor,
   Phone,
+  Settings,
   Shield,
   Sun,
   Wrench,
@@ -19,7 +21,6 @@ import { Footer } from "@/components/Footer";
 import { ContactBox } from "@/components/ContactBox";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { ProcessSection } from "@/components/ProcessSection";
-import { HeroTitle } from "@/components/HeroTitle";
 import { HomeHashRedirect } from "@/components/HomeHashRedirect";
 import { getSiteData, parseHighlights } from "@/lib/data";
 
@@ -31,6 +32,13 @@ const serviceIcons: Record<string, ReactNode> = {
   monitor: <Monitor className="h-8 w-8" />,
   farm: <Sun className="h-8 w-8" />,
 };
+
+const heroFeatureCards = [
+  { icon: Sun, title: "NĂNG LƯỢNG", subtitle: "TÁI TẠO" },
+  { icon: Shield, title: "HỆ THỐNG", subtitle: "AN TOÀN" },
+  { icon: Gauge, title: "GIÁM SÁT", subtitle: "THÔNG MINH" },
+  { icon: Settings, title: "VẬN HÀNH", subtitle: "HIỆU QUẢ" },
+];
 
 function EmptyDataView({ dbError }: { dbError?: boolean }) {
   return (
@@ -70,34 +78,77 @@ export default async function HomePage() {
 
   const s = data.settings;
   const highlights = parseHighlights(s.heroHighlights);
+  const heroTitle =
+    s.heroTitleBlue.trim().toUpperCase() === s.brandName.trim().toUpperCase()
+      ? s.heroTitleRed
+      : `${s.heroTitleBlue} ${s.heroTitleRed}`.trim();
 
   return (
     <>
       <HomeHashRedirect />
       <Header settings={s} navItems={data.navItems} />
 
-      <section className="relative min-h-[520px] overflow-hidden">
-        <Image src={s.heroImage} alt="" fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 lg:py-24">
-          <div className="max-w-2xl text-white">
-            <HeroTitle blue={s.heroTitleBlue} red={s.heroTitleRed} />
-            {s.heroSubtitle && <p className="mb-6 text-blue-100">{s.heroSubtitle}</p>}
-            <ul className="mb-8 space-y-2">
+      <section className="relative min-h-[560px] overflow-hidden bg-khoatom-navy text-white md:min-h-[620px]">
+        <Image
+          src="/khoatom-future-hero.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[62%_center]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061329]/95 via-[#061329]/70 to-[#061329]/10" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_28%_86%,rgba(0,119,255,0.36),transparent_34%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#061329]/85 to-transparent" />
+
+        <div className="relative mx-auto flex min-h-[560px] max-w-7xl items-center px-4 py-12 md:min-h-[620px] lg:py-16">
+          <div className="max-w-2xl">
+            <p className="mb-3 text-4xl font-black tracking-wide text-white drop-shadow-lg md:text-5xl lg:text-6xl">
+              {s.brandName}
+            </p>
+            <h1 className="mb-5 text-3xl font-black uppercase leading-[1.08] tracking-tight text-khoatom-red drop-shadow-lg md:text-5xl lg:text-6xl">
+              {heroTitle}
+            </h1>
+            {s.heroSubtitle && (
+              <p className="mb-6 max-w-xl text-sm leading-6 text-blue-50 drop-shadow md:text-base">
+                {s.heroSubtitle}
+              </p>
+            )}
+            <ul className="mb-7 space-y-3">
               {highlights.map((h) => (
                 <li key={h} className="flex items-center gap-2 text-sm md:text-base">
-                  <CheckCircle className="h-5 w-5 shrink-0 text-khoatom-green" />
-                  {h}
+                  <CheckCircle className="h-5 w-5 shrink-0 text-khoatom-green drop-shadow" />
+                  <span className="text-blue-50">{h}</span>
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/dich-vu" className="inline-flex items-center gap-2 rounded-lg bg-khoatom-blue px-6 py-3 font-bold text-white hover:bg-khoatom-navy">
+
+            <div className="mb-6 flex flex-wrap gap-4">
+              <Link
+                href="/dich-vu"
+                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-bold text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] transition hover:bg-blue-500"
+              >
                 Xem giải pháp <ArrowRight className="h-4 w-4" />
               </Link>
-              <a href={`tel:${s.phone1.replace(/\./g, "")}`} className="inline-flex items-center gap-2 rounded-lg border-2 border-white bg-white/10 px-6 py-3 font-bold text-white backdrop-blur hover:bg-white/20">
+              <a
+                href={`tel:${s.phone1.replace(/[^\d+]/g, "")}`}
+                className="inline-flex items-center gap-2 rounded-lg border border-white/60 bg-white/10 px-6 py-3 font-bold text-white backdrop-blur transition hover:bg-white/20"
+              >
                 <Phone className="h-4 w-4" /> Liên hệ ngay
               </a>
+            </div>
+
+            <div className="grid max-w-xl grid-cols-2 overflow-hidden rounded-xl border border-cyan-300/40 bg-cyan-950/20 shadow-[0_0_28px_rgba(34,211,238,0.25)] backdrop-blur md:grid-cols-4">
+              {heroFeatureCards.map(({ icon: Icon, title, subtitle }) => (
+                <div
+                  key={title}
+                  className="flex min-h-20 flex-col items-center justify-center border-cyan-300/30 px-3 py-3 text-center text-cyan-50 odd:border-r md:border-r md:last:border-r-0"
+                >
+                  <Icon className="mb-1 h-7 w-7 text-cyan-200" />
+                  <p className="text-[10px] font-black leading-tight">{title}</p>
+                  <p className="text-[10px] font-black leading-tight">{subtitle}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
