@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Facebook, Linkedin, Youtube } from "lucide-react";
 import type { NavItem, SiteSettings } from "@prisma/client";
 import { SiteNavLink } from "@/components/SiteNavLink";
@@ -35,6 +36,21 @@ export function Footer({ settings, navItems }: { settings: SiteSettings; navItem
                 <SiteNavLink label={n.label} href={n.href} className="hover:text-white" />
               </li>
             ))}
+            <li>
+              <Link href="/thi-cong-bao-tri-dien-mat-troi-khanh-hoa" className="hover:text-white">
+                Thi công điện mặt trời Khánh Hòa
+              </Link>
+            </li>
+            <li>
+              <Link href="/thi-cong-bao-tri-dien-mat-troi-khanh-hoa" className="hover:text-white">
+                Bảo trì điện mặt trời Khánh Hòa
+              </Link>
+            </li>
+            <li>
+              <Link href="/lap-dat-dien-mat-troi-khanh-hoa" className="hover:text-white">
+                Lắp đặt điện mặt trời Khánh Hòa
+              </Link>
+            </li>
           </ul>
         </div>
         <div>

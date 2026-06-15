@@ -5,6 +5,7 @@ import { CheckCircle, ClipboardCheck, MapPin, Phone, Shield, Wrench } from "luci
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactBox } from "@/components/ContactBox";
+import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
 import { getSiteData } from "@/lib/data";
 import { canonical } from "@/lib/seo";
 
@@ -77,6 +78,12 @@ export default async function ThiCongBaoTriPage() {
 
   return (
     <>
+      <LocalBusinessJsonLd
+        name={s.companyName}
+        phone={s.phone1}
+        email={s.email}
+        address={s.address}
+      />
       <Header settings={s} navItems={data.navItems} />
 
       <section className="relative overflow-hidden">
@@ -95,12 +102,12 @@ export default async function ThiCongBaoTriPage() {
               Thi công & bảo trì tại Khánh Hòa
             </p>
             <h1 className="text-3xl font-black leading-tight md:text-5xl">
-              Thi công & bảo trì hệ thống{" "}
-              <span className="text-khoatom-red">năng lượng mặt trời</span>
+              Thi công điện mặt trời Khánh Hòa &{" "}
+              <span className="text-khoatom-red">bảo trì điện mặt trời Khánh Hòa</span>
             </h1>
             <p className="mt-5 text-base leading-7 text-blue-100 md:text-lg">
-              KHOATOM nhận thi công lắp đặt, bảo trì, vệ sinh pin và sửa inverter cho hệ thống điện mặt trời áp mái
-              tại nhà ở, hộ kinh doanh, homestay và nhà xưởng.
+              KHOATOM nhận thi công lắp đặt, bảo trì định kỳ, vệ sinh pin và sửa inverter cho hệ thống điện mặt trời
+              áp mái tại nhà ở, hộ kinh doanh, homestay và nhà xưởng trên địa bàn Khánh Hòa.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a

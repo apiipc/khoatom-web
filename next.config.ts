@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/thong-so", destination: "/dich-vu", permanent: true },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "khoatom.io.vn" }],
+        destination: "https://www.khoatom.io.vn/:path*",
+        permanent: true,
+      },
     ];
   },
   images: {

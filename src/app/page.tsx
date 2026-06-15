@@ -146,6 +146,12 @@ export default async function HomePage() {
               >
                 Xem giải pháp <ArrowRight className="h-4 w-4" />
               </Link>
+              <Link
+                href="/thi-cong-bao-tri-dien-mat-troi-khanh-hoa"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/60 bg-white/10 px-6 py-3 font-bold text-white backdrop-blur transition hover:bg-white/20"
+              >
+                Thi công & bảo trì Khánh Hòa
+              </Link>
               <a
                 href={`tel:${s.phone1.replace(/[^\d+]/g, "")}`}
                 className="inline-flex items-center gap-2 rounded-lg border border-white/60 bg-white/10 px-6 py-3 font-bold text-white backdrop-blur transition hover:bg-white/20"
@@ -167,6 +173,28 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b bg-white py-8">
+        <div className="mx-auto max-w-7xl px-4">
+          <p className="text-center text-sm leading-7 text-gray-600 md:text-base">
+            <strong className="text-khoatom-blue">KHOATOM</strong> chuyên{" "}
+            <Link
+              href="/thi-cong-bao-tri-dien-mat-troi-khanh-hoa"
+              className="font-semibold text-khoatom-blue underline decoration-khoatom-green/60 underline-offset-2 hover:text-khoatom-green"
+            >
+              thi công điện mặt trời Khánh Hòa
+            </Link>
+            ,{" "}
+            <Link
+              href="/thi-cong-bao-tri-dien-mat-troi-khanh-hoa"
+              className="font-semibold text-khoatom-blue underline decoration-khoatom-green/60 underline-offset-2 hover:text-khoatom-green"
+            >
+              bảo trì điện mặt trời Khánh Hòa
+            </Link>
+            , vệ sinh tấm pin và sửa inverter cho hệ thống áp mái tại Nha Trang, Cam Ranh và toàn tỉnh.
+          </p>
         </div>
       </section>
 
