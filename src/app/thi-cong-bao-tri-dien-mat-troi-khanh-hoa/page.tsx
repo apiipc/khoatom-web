@@ -5,7 +5,9 @@ import { CheckCircle, ClipboardCheck, MapPin, Phone, Shield, Wrench } from "luci
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactBox } from "@/components/ContactBox";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
+import { ServiceJsonLd } from "@/components/ServiceJsonLd";
 import { getSiteData } from "@/lib/data";
 import { canonical } from "@/lib/seo";
 
@@ -58,7 +60,22 @@ const faqs = [
   {
     question: "Thi công điện mặt trời tại Khánh Hòa mất bao lâu?",
     answer:
-      "Tùy công suất và điều kiện mái. Sau khảo sát, KHOATOM báo tiến độ thi công rõ ràng trước khi triển khai.",
+      "Tùy công suất và điều kiện mái. Hệ gia đình 3–10 kWp thường 2–5 ngày; công trình lớn hơn KHOATOM báo tiến độ rõ sau khảo sát.",
+  },
+  {
+    question: "Chi phí bảo trì điện mặt trời tại Khánh Hòa tính như thế nào?",
+    answer:
+      "Phụ thuộc công suất, số lượng tấm pin, tình trạng inverter và tần suất vệ sinh. KHOATOM khảo sát và báo giá cụ thể trước khi triển khai.",
+  },
+  {
+    question: "Vệ sinh tấm pin năng lượng mặt trời có cần thiết không?",
+    answer:
+      "Có. Bụi, cát và muối biển tại Khánh Hòa có thể làm giảm sản lượng. Vệ sinh định kỳ giúp duy trì hiệu suất phát điện ổn định.",
+  },
+  {
+    question: "KHOATOM thi công điện mặt trời ở những khu vực nào?",
+    answer:
+      "KHOATOM phục vụ toàn tỉnh Khánh Hòa: Nha Trang, Cam Ranh, Cam Lâm, Ninh Hòa, Phan Rang và các huyện lân cận.",
   },
 ];
 
@@ -83,6 +100,16 @@ export default async function ThiCongBaoTriPage() {
         phone={s.phone1}
         email={s.email}
         address={s.address}
+      />
+      <FaqJsonLd faqs={faqs} />
+      <ServiceJsonLd
+        name="Thi công & bảo trì điện mặt trời Khánh Hòa"
+        description="Thi công lắp đặt, bảo trì định kỳ, vệ sinh tấm pin và sửa inverter hệ thống điện mặt trời áp mái."
+        serviceType="Solar panel installation and maintenance"
+        url={canonical("/thi-cong-bao-tri-dien-mat-troi-khanh-hoa")}
+        providerName={s.companyName}
+        phone={s.phone1}
+        areaServed={serviceAreas}
       />
       <Header settings={s} navItems={data.navItems} />
 
@@ -160,6 +187,37 @@ export default async function ThiCongBaoTriPage() {
       </section>
 
       <section className="bg-gray-50 py-14">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="mb-3 text-sm font-bold uppercase text-khoatom-green">Khu vực phục vụ</p>
+            <h2 className="text-2xl font-black text-khoatom-blue md:text-3xl">
+              Thi công & bảo trì tại Nha Trang, Cam Ranh
+            </h2>
+          </div>
+          <div className="space-y-4 text-gray-700">
+            <p>
+              Khánh Hòa có cường độ bức xạ mặt trời cao, phù hợp lắp điện mặt trời áp mái cho nhà ở, homestay,
+              khách sạn và nhà xưởng. Tại <strong>Nha Trang</strong>, nhiều công trình du lịch và kinh doanh dùng
+              điện ban ngày — thi công điện mặt trời giúp giảm hóa đơn trong giờ cao điểm.
+            </p>
+            <p>
+              <strong>Cam Ranh</strong> và <strong>Cam Lâm</strong> có nhiều kho bãi, xưởng sản xuất và resort cần
+              vận hành ổn định. KHOATOM khảo sát mái, kiểm tra kết cấu và đề xuất phương án thi công hoặc bảo trì
+              phù hợp, kể cả hệ thống đã lắp bởi đơn vị khác.
+            </p>
+            <p>
+              Sau bàn giao, KHOATOM theo dõi sản lượng, vệ sinh tấm pin và xử lý sự cố inverter để hệ thống phát
+              điện hiệu quả lâu dài. Liên hệ hotline{" "}
+              <a href={`tel:${phoneHref}`} className="font-semibold text-khoatom-blue hover:underline">
+                {s.phone1}
+              </a>{ " "}
+              để được khảo sát miễn phí.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14">
         <div className="mx-auto max-w-7xl px-4">
           <div className="mb-8 flex items-center gap-3">
             <ClipboardCheck className="h-8 w-8 text-khoatom-green" />

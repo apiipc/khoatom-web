@@ -5,7 +5,11 @@ import { CheckCircle, ClipboardCheck, MapPin, Phone, Wrench, Zap } from "lucide-
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactBox } from "@/components/ContactBox";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
+import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
+import { ServiceJsonLd } from "@/components/ServiceJsonLd";
 import { getSiteData } from "@/lib/data";
+import { canonical } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -15,7 +19,7 @@ export const metadata: Metadata = {
     "KHOATOM lắp đặt điện mặt trời áp mái tại Khánh Hòa cho gia đình, hộ kinh doanh, homestay và nhà xưởng. Tư vấn công suất, thiết kế, thi công, bảo trì trọn gói.",
   keywords: ["lắp đặt điện mặt trời Khánh Hòa", "điện mặt trời áp mái", "thi công điện mặt trời"],
   alternates: {
-    canonical: "https://www.khoatom.io.vn/lap-dat-dien-mat-troi-khanh-hoa",
+    canonical: canonical("/lap-dat-dien-mat-troi-khanh-hoa"),
   },
 };
 
@@ -54,6 +58,16 @@ const faqs = [
     answer:
       "Có. KHOATOM có thể khảo sát, kiểm tra và bảo trì các hệ thống điện mặt trời đã lắp đặt trước đó.",
   },
+  {
+    question: "Lắp điện mặt trời tại Nha Trang và Cam Ranh mất bao lâu?",
+    answer:
+      "Hệ gia đình 3–10 kWp thường 2–5 ngày thi công sau khảo sát. Công trình lớn hơn KHOATOM báo tiến độ chi tiết trước khi triển khai.",
+  },
+  {
+    question: "Chi phí lắp điện mặt trời Khánh Hòa phụ thuộc vào gì?",
+    answer:
+      "Công suất hệ thống, loại inverter, số tấm pin, điều kiện mái và hạng mục đấu nối. KHOATOM báo giá minh bạch sau khảo sát thực tế.",
+  },
 ];
 
 export default async function LapDatDienMatTroiKhanhHoaPage() {
@@ -74,10 +88,32 @@ export default async function LapDatDienMatTroiKhanhHoaPage() {
 
   return (
     <>
+      <LocalBusinessJsonLd
+        name={s.companyName}
+        phone={s.phone1}
+        email={s.email}
+        address={s.address}
+      />
+      <FaqJsonLd faqs={faqs} />
+      <ServiceJsonLd
+        name="Lắp đặt điện mặt trời Khánh Hòa"
+        description="Tư vấn, thiết kế, thi công và bảo trì hệ thống điện mặt trời áp mái cho gia đình và doanh nghiệp."
+        serviceType="Solar panel installation"
+        url={canonical("/lap-dat-dien-mat-troi-khanh-hoa")}
+        providerName={s.companyName}
+        phone={s.phone1}
+        areaServed={serviceAreas}
+      />
       <Header settings={s} navItems={data.navItems} />
 
       <section className="relative overflow-hidden">
-        <Image src={s.heroImage} alt="" fill priority className="object-cover" />
+        <Image
+          src={s.heroImage}
+          alt="Lắp đặt điện mặt trời áp mái KHOATOM tại Khánh Hòa, Nha Trang"
+          fill
+          priority
+          className="object-cover"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-khoatom-navy/95 via-khoatom-blue/85 to-khoatom-navy/30" />
         <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:py-20">
           <div className="max-w-3xl text-white">
@@ -138,8 +174,13 @@ export default async function LapDatDienMatTroiKhanhHoaPage() {
               kinh doanh, điện mặt trời giúp giảm chi phí vận hành hằng tháng.
             </p>
             <p>
-              KHOATOM khảo sát thực tế từng công trình để đề xuất công suất phù hợp, hạn chế lắp dư công suất,
-              tối ưu sản lượng và đảm bảo hệ thống vận hành ổn định sau khi bàn giao.
+              KHOATOM khảo sát thực tế từng công trình tại <strong>Nha Trang</strong>, <strong>Cam Ranh</strong> và
+              toàn tỉnh để đề xuất công suất phù hợp, hạn chế lắp dư công suất, tối ưu sản lượng và đảm bảo hệ thống
+              vận hành ổn định sau khi bàn giao. Cần bảo trì hoặc nâng cấp hệ cũ, xem thêm{" "}
+              <Link href="/thi-cong-bao-tri-dien-mat-troi-khanh-hoa" className="font-semibold text-khoatom-blue hover:underline">
+                dịch vụ thi công & bảo trì điện mặt trời Khánh Hòa
+              </Link>
+              .
             </p>
           </div>
         </div>

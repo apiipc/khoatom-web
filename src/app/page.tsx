@@ -25,6 +25,7 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { HomeHashRedirect } from "@/components/HomeHashRedirect";
 import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
 import { getSiteData, parseHighlights } from "@/lib/data";
+import { projectImageAlt, serviceImageAlt } from "@/lib/imageAlt";
 import { canonical } from "@/lib/seo";
 
 export const revalidate = 60;
@@ -206,7 +207,7 @@ export default async function HomePage() {
               <div key={svc.id} className="group overflow-hidden rounded-xl border bg-white shadow-sm transition hover:shadow-lg">
                 <div className="relative h-36 bg-gradient-to-br from-blue-100 to-blue-50">
                   {svc.imageUrl ? (
-                    <Image src={svc.imageUrl} alt="" fill className="object-cover" />
+                    <Image src={svc.imageUrl} alt={serviceImageAlt(svc.title, s.brandName)} fill className="object-cover" />
                   ) : (
                     <div className="absolute inset-0 flex items-center justify-center text-khoatom-blue opacity-30">
                       {serviceIcons[svc.icon] || serviceIcons.home}
@@ -237,7 +238,12 @@ export default async function HomePage() {
               <div key={p.id} className="overflow-hidden rounded-lg border bg-gray-100">
                 <div className="relative aspect-video">
                   {p.imageUrl ? (
-                    <Image src={p.imageUrl} alt={p.title} fill className="object-cover" />
+                    <Image
+                      src={p.imageUrl}
+                      alt={projectImageAlt(p.title, p.location, s.brandName)}
+                      fill
+                      className="object-cover"
+                    />
                   ) : (
                     <div className="h-full w-full bg-gradient-to-br from-slate-300 to-slate-400" />
                   )}
