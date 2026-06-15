@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle } from "lucide-react";
@@ -8,8 +9,16 @@ import { QuickEstimator } from "@/components/QuickEstimator";
 import { PricingPageClient } from "@/components/PricingPageClient";
 import { getSiteData } from "@/lib/data";
 import { loadCalculatorParams } from "@/lib/calculator-params";
+import { canonical } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Báo giá thi công & lắp đặt điện mặt trời",
+  description:
+    "Bảng báo giá lắp đặt điện mặt trời áp mái và công cụ ước tính nhanh. KHOATOM tư vấn công suất, pin lưu trữ và chi phí thi công tại Khánh Hòa.",
+  alternates: { canonical: canonical("/bao-gia") },
+};
 
 const trustItems = [
   "Thiết bị chính hãng 100%",

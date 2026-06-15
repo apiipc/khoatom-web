@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,9 +23,18 @@ import { ContactBox } from "@/components/ContactBox";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { HomeHashRedirect } from "@/components/HomeHashRedirect";
+import { LocalBusinessJsonLd } from "@/components/LocalBusinessJsonLd";
 import { getSiteData, parseHighlights } from "@/lib/data";
+import { canonical } from "@/lib/seo";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "Thi công & bảo trì điện mặt trời áp mái Khánh Hòa",
+  description:
+    "KHOATOM thi công, lắp đặt, bảo trì, vệ sinh tấm pin và sửa inverter hệ thống năng lượng mặt trời tại Khánh Hòa, Nha Trang, Cam Ranh.",
+  alternates: { canonical: canonical("/") },
+};
 
 const serviceIcons: Record<string, ReactNode> = {
   home: <Home className="h-8 w-8" />,
@@ -85,13 +95,19 @@ export default async function HomePage() {
 
   return (
     <>
+      <LocalBusinessJsonLd
+        name={s.companyName}
+        phone={s.phone1}
+        email={s.email}
+        address={s.address}
+      />
       <HomeHashRedirect />
       <Header settings={s} navItems={data.navItems} />
 
       <section className="relative min-h-[560px] overflow-hidden bg-khoatom-navy text-white md:min-h-[620px]">
         <Image
           src="/khoatom-future-hero.png"
-          alt=""
+          alt="Thi công và bảo trì hệ thống năng lượng mặt trời KHOATOM tại Khánh Hòa"
           fill
           priority
           sizes="100vw"

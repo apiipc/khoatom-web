@@ -10,9 +10,10 @@ import { getSiteData } from "@/lib/data";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Lắp đặt điện mặt trời Khánh Hòa - Khảo sát miễn phí | KHOATOM",
+  title: "Lắp đặt điện mặt trời Khánh Hòa - Khảo sát miễn phí",
   description:
     "KHOATOM lắp đặt điện mặt trời áp mái tại Khánh Hòa cho gia đình, hộ kinh doanh, homestay và nhà xưởng. Tư vấn công suất, thiết kế, thi công, bảo trì trọn gói.",
+  keywords: ["lắp đặt điện mặt trời Khánh Hòa", "điện mặt trời áp mái", "thi công điện mặt trời"],
   alternates: {
     canonical: "https://www.khoatom.io.vn/lap-dat-dien-mat-troi-khanh-hoa",
   },
