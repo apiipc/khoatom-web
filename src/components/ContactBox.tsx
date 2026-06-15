@@ -1,5 +1,6 @@
-import { Mail, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import type { SiteSettings } from "@prisma/client";
+import { GOOGLE_MAPS_URL } from "@/lib/maps";
 
 export function ContactBox({ settings, title = "LIÊN HỆ TƯ VẤN MIỄN PHÍ" }: { settings: SiteSettings; title?: string }) {
   return (
@@ -20,6 +21,15 @@ export function ContactBox({ settings, title = "LIÊN HỆ TƯ VẤN MIỄN PHÍ
         </p>
         <p className="text-sm font-medium text-khoatom-blue">{settings.website}</p>
         <p className="text-xs text-gray-500">{settings.hours}</p>
+        <a
+          href={GOOGLE_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex items-center justify-center gap-1 text-xs font-semibold text-khoatom-blue hover:underline"
+        >
+          <MapPin className="h-3.5 w-3.5" />
+          Xem trên Google Maps
+        </a>
       </div>
     </div>
   );

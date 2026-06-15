@@ -20,6 +20,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactBox } from "@/components/ContactBox";
+import { GoogleMapEmbed } from "@/components/GoogleMapEmbed";
 import { BenefitsSection } from "@/components/BenefitsSection";
 import { ProcessSection } from "@/components/ProcessSection";
 import { HomeHashRedirect } from "@/components/HomeHashRedirect";
@@ -261,8 +262,9 @@ export default async function HomePage() {
       <section id="lien-he" className="scroll-mt-24 py-16">
         <div className="mx-auto max-w-7xl px-4">
           <h2 className="section-title mb-8">LIÊN HỆ TƯ VẤN</h2>
-          <div className="mx-auto max-w-md">
+          <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
             <ContactBox settings={s} />
+            <GoogleMapEmbed />
           </div>
         </div>
       </section>

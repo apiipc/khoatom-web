@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Facebook, Linkedin, Youtube } from "lucide-react";
 import type { NavItem, SiteSettings } from "@prisma/client";
 import { SiteNavLink } from "@/components/SiteNavLink";
+import { GOOGLE_MAPS_URL } from "@/lib/maps";
 
 export function Footer({ settings, navItems }: { settings: SiteSettings; navItems: NavItem[] }) {
   return (
@@ -26,6 +27,11 @@ export function Footer({ settings, navItems }: { settings: SiteSettings; navItem
             <li>Zalo: {settings.phone2}</li>
             <li>{settings.email}</li>
             <li>{settings.website}</li>
+            <li>
+              <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                Google Maps — Tân Hội, Bảo An
+              </a>
+            </li>
           </ul>
         </div>
         <div>

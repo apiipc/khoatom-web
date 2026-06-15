@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
+import { GOOGLE_MAPS_URL } from "@/lib/maps";
 
 type Props = {
   name: string;
@@ -24,7 +25,7 @@ export function LocalBusinessJsonLd({ name, phone, email, address }: Props) {
     areaServed: ["Khánh Hòa", "Nha Trang", "Cam Ranh", "Cam Lâm", "Ninh Hòa", "Phan Rang"],
     description:
       "Thi công, lắp đặt, bảo trì và vệ sinh hệ thống năng lượng mặt trời áp mái tại Khánh Hòa.",
-    sameAs: [SITE_URL],
+    sameAs: [SITE_URL, GOOGLE_MAPS_URL],
   };
 
   return (
